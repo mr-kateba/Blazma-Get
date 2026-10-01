@@ -2,6 +2,9 @@
 
 This file describes how the code in this repository is organised.
 
+Upstream copyright and license notices (XDM by Subhra Das Gupta, GPL-2.0, and the bundled
+third-party licenses) stay exactly as they are.
+
 ## Blazma Get
 
 This repository is **Blazma Get**, a fork of XDM's Kotlin `dev` branch (GPL-2.0) with an Arabic,
