@@ -164,7 +164,6 @@ class BatchDownloadDialog(owner: Window?, urls: List<String>) : JDialog(owner) {
 
     private fun createButtonPanel(): JPanel {
         val panel = JPanel().apply {
-            //background = UIManager.getColor("Table.background")
             border = EmptyBorder(0, 10, 10, 10)
             layout = BoxLayout(this, BoxLayout.LINE_AXIS)
         }
@@ -176,7 +175,6 @@ class BatchDownloadDialog(owner: Window?, urls: List<String>) : JDialog(owner) {
         panel.add(btnCancel)
 
         panel.add(Box.createRigidArea(Dimension(10, 0)))
-
 
         btnOk.addActionListener {
             val selectedItems = tableModel.getSelectedItems()

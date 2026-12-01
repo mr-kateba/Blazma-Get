@@ -45,7 +45,6 @@ class SegmentPanel : JComponent() {
         val clipShape = RoundRectangle2D.Double(0.0, 0.0, getWidth().toDouble(), getHeight().toDouble(), 5.0, 5.0)
         g2.clip = clipShape
         try {
-//            g2.paint = Color.GRAY
             g2.fillRect(0, 0, getWidth(), getHeight())
             if (segDet.isEmpty() || totalSize < 0) {
                 return

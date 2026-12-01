@@ -86,7 +86,6 @@ abstract class StreamingDownloaderTask(
                     try {
                         it.fileHandle.get()?.close()
                     } catch (e: Exception) {
-                        //
                     }
                 }
             }
@@ -176,8 +175,6 @@ abstract class StreamingDownloaderTask(
             executorService.submit(pg)
         }
         try {
-            //executorService.shutdown()
-            //executorService.awaitTermination(Long.MAX_VALUE, TimeUnit.DAYS)
             if (!awaitUnlessStopped(latch)) return
             saveContext()
             if (context.stopFlag.get()) return
@@ -383,16 +380,8 @@ abstract class StreamingDownloaderTask(
             if (pc.status.get() == ChunkStatus.Finished) {
                 context.pieceCompletedCount.addAndGet(1)
                 Logger.info("total completed ${context.pieceCompletedCount.get()} of ${context.chunks.size}")
-//                val pc2 = context.chunks.find { it.status.get() == ChunkStatus.Failed }
-//                if (pc2 != null) {
-//                    val pg = createPieceGrabber(pc2, latch)
-//                    executorService.submit(pg)
-//                } else {
-//                    latch.countDown()
-//                }
             } else {
                 Logger.info("Chunk failed- $pc")
-//                latch.countDown()
             }
             saveContext()
         }

@@ -1,40 +1,25 @@
 package xdm.app.utils
 
-import xdm.app.OS
 import xdm.core.util.Logger
 import java.io.File
 import java.util.concurrent.TimeUnit
 
 /**
- * Registers/unregisters XDM to start automatically on user login. No JNI; each platform uses a
- * plain user-level mechanism that requires no elevation:
+ * Start on login through a value under HKCU\Software\Microsoft\Windows\CurrentVersion\Run (no
+ * elevation needed). Writing goes through a generated .reg file and `reg import`, which keeps the
+ * quoting of a path with spaces exact; reading and removing use plain `reg query` / `reg delete`.
  *
- *  - macOS:   a LaunchAgent plist at ~/Library/LaunchAgents/<LABEL>.plist with RunAtLoad=true.
- *  - Linux:   an XDG autostart .desktop file at ~/.config/autostart/xdm-app.desktop.
- *  - Windows: a value under HKCU\Software\Microsoft\Windows\CurrentVersion\Run. Writing is done by
- *             generating a .reg file and running `reg import`, which gives byte-exact control over
- *             quoting/escaping (passing a value that itself contains quotes and spaces through
- *             ProcessBuilder to `reg add` is unreliable). Reading/removing use plain `reg query`
- *             / `reg delete` whose arguments contain neither spaces nor quotes.
- *
- * Enable/disable is idempotent. The launch target is always the `xdm-app` executable (see
- * [launchCommand]).
+ * Releases before 1.4.0 (named Blazma Get) used the value `BlazmaGet`; it is removed whenever the
+ * current value is written or autostart is turned off, so the app never starts twice.
  */
 object AutoStart {
-    private const val LABEL = "online.blazma.get.autostart"
-    private const val APP_NAME = xdm.app.APP_NAME
-
     private const val WIN_RUN_KEY = "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"
-    private const val WIN_VALUE_NAME = "BlazmaGet"
-
-    private val os = detectOS()
+    private const val WIN_RUN_KEY_FULL = "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+    const val WIN_VALUE_NAME = "NakhlaGet"
+    const val LEGACY_VALUE_NAME = "BlazmaGet"
 
     fun isEnabled(): Boolean = runCatching {
-        when (os) {
-            OS.MacOS -> macPlist().isFile
-            OS.Linux -> linuxDesktopFile().isFile
-            OS.Windows -> windowsRunValueExists()
-        }
+        valueExists(WIN_VALUE_NAME) || valueExists(LEGACY_VALUE_NAME)
     }.getOrDefault(false)
 
     /** Enable or disable autostart. Safe to call repeatedly. Returns true on success. */
@@ -46,127 +31,61 @@ object AutoStart {
         false
     }
 
+    /**
+     * Rewrites the Run value with the current executable when autostart is on. Called at every
+     * start: an update from Blazma Get renames the program file, so the old value would point at
+     * a file that is gone.
+     */
+    fun refresh() {
+        if (isEnabled()) setEnabled(true)
+    }
+
     private fun enable() {
         val cmd = launchCommand() ?: run {
             Logger.error("AutoStart: could not resolve the app executable; autostart not enabled")
             return
         }
-        when (os) {
-            OS.MacOS -> {
-                val f = macPlist()
-                f.parentFile?.mkdirs()
-                f.writeText(macPlistContent(cmd))
-            }
-            OS.Linux -> {
-                val f = linuxDesktopFile()
-                f.parentFile?.mkdirs()
-                f.writeText(linuxDesktopContent(cmd))
-                f.setExecutable(true)
-            }
-            OS.Windows -> writeWindowsRunValue(cmd)
-        }
-        Logger.info("AutoStart: enabled ($os) -> ${cmd.joinToString(" ")}")
+        writeRunValue(cmd)
+        deleteValue(LEGACY_VALUE_NAME)
+        Logger.info("AutoStart: enabled -> ${cmd.joinToString(" ")}")
     }
 
     private fun disable() {
-        when (os) {
-            OS.MacOS -> deleteFile(macPlist())
-            OS.Linux -> deleteFile(linuxDesktopFile())
-            OS.Windows -> deleteWindowsRunValue()
-        }
-        Logger.info("AutoStart: disabled ($os)")
+        deleteValue(WIN_VALUE_NAME)
+        deleteValue(LEGACY_VALUE_NAME)
+        Logger.info("AutoStart: disabled")
     }
-
-    private fun deleteFile(f: File) {
-        if (f.exists() && !f.delete()) Logger.error("AutoStart: failed to delete ${f.absolutePath}")
-    }
-
-    // --- launch target resolution ------------------------------------------------------------
 
     /**
-     * Resolves the command that launches XDM. In production the executable is always named
-     * `xdm-app` (jpackage launcher on all platforms, or the GraalVM native-image binary on Windows).
-     * Falls back to `java -jar <jar>` when running from a plain JVM during development.
+     * The command that starts the app: the jpackage launcher when installed, `java -jar <jar>`
+     * when run from a plain JVM during development.
      */
     private fun launchCommand(): List<String>? {
-        // jpackage sets this to the absolute path of the native launcher.
         System.getProperty("jpackage.app-path")?.takeIf { it.isNotBlank() }?.let { return listOf(it) }
-
-        // native-image (and most direct launches): the actual process executable.
-        val processCmd = ProcessHandle.current().info().command().orElse(null)
-        if (processCmd != null) {
-            val name = File(processCmd).name.lowercase()
-            if (!name.startsWith("java")) return listOf(processCmd)
-
-            // Dev fallback: running under a JVM, reconstruct `java -jar <jar>`.
-            val jar = runCatching {
-                File(AutoStart::class.java.protectionDomain.codeSource.location.toURI())
-            }.getOrNull()
-            if (jar != null && jar.isFile) return listOf(processCmd, "-jar", jar.absolutePath)
-        }
-        return null
+        val processCmd = ProcessHandle.current().info().command().orElse(null) ?: return null
+        if (!File(processCmd).name.lowercase().startsWith("java")) return listOf(processCmd)
+        val jar = runCatching {
+            File(AutoStart::class.java.protectionDomain.codeSource.location.toURI())
+        }.getOrNull()
+        return if (jar != null && jar.isFile) listOf(processCmd, "-jar", jar.absolutePath) else null
     }
 
-    /** Joins a launch command into a single Windows command line, quoting tokens with spaces. */
-    private fun commandLine(cmd: List<String>): String =
+    /** Joins a launch command into one Windows command line, quoting tokens with spaces. */
+    internal fun commandLine(cmd: List<String>): String =
         cmd.joinToString(" ") { if (it.contains(' ')) "\"$it\"" else it }
 
-    // --- macOS -------------------------------------------------------------------------------
-
-    private fun macPlist() =
-        File(System.getProperty("user.home"), "Library/LaunchAgents/$LABEL.plist")
-
-    private fun macPlistContent(cmd: List<String>): String {
-        val args = cmd.joinToString("\n") { "        <string>${xmlEscape(it)}</string>" }
-        return """<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-    <key>Label</key>
-    <string>$LABEL</string>
-    <key>ProgramArguments</key>
-    <array>
-$args
-    </array>
-    <key>RunAtLoad</key>
-    <true/>
-</dict>
-</plist>
-"""
-    }
-
-    // --- Linux -------------------------------------------------------------------------------
-
-    private fun linuxDesktopFile() =
-        File(System.getProperty("user.home"), ".config/autostart/blazma-get.desktop")
-
-    private fun linuxDesktopContent(cmd: List<String>): String {
-        val exec = cmd.joinToString(" ") { if (it.contains(' ')) "\"$it\"" else it }
-        return """[Desktop Entry]
-Type=Application
-Name=$APP_NAME
-Exec=$exec
-Terminal=false
-X-GNOME-Autostart-enabled=true
-"""
-    }
-
-    // --- Windows -----------------------------------------------------------------------------
-
-    private fun writeWindowsRunValue(cmd: List<String>) {
-        // The Run value must contain the launch command line with the exe path quoted so Explorer
-        // parses spaces correctly at logon.
-        val value = regEscape(commandLine(cmd))
-        // "Version 5.00" .reg files are UTF-16LE with a BOM; reg import requires this encoding for
-        // reliable handling of non-ASCII paths.
-        val content = "Windows Registry Editor Version 5.00\r\n\r\n" +
+    /** The .reg file that sets the Run value to [cmd] (UTF-16LE with BOM when written). */
+    internal fun regFileContent(cmd: List<String>): String =
+        "Windows Registry Editor Version 5.00\r\n\r\n" +
             "[$WIN_RUN_KEY_FULL]\r\n" +
-            "\"$WIN_VALUE_NAME\"=\"$value\"\r\n"
-        val tmp = File.createTempFile("xdm-autostart", ".reg")
+            "\"$WIN_VALUE_NAME\"=\"${regEscape(commandLine(cmd))}\"\r\n"
+
+    private fun writeRunValue(cmd: List<String>) {
+        val tmp = File.createTempFile("nakhla-autostart", ".reg")
         try {
             tmp.outputStream().use { out ->
-                out.write(byteArrayOf(0xFF.toByte(), 0xFE.toByte())) // UTF-16LE BOM
-                out.write(content.toByteArray(Charsets.UTF_16LE))
+                out.write(byteArrayOf(0xFF.toByte(), 0xFE.toByte()))
+                out.write(regFileContent(cmd).toByteArray(Charsets.UTF_16LE))
             }
             runReg("import", tmp.absolutePath)
         } finally {
@@ -174,12 +93,11 @@ X-GNOME-Autostart-enabled=true
         }
     }
 
-    private fun deleteWindowsRunValue() {
-        runReg("delete", WIN_RUN_KEY, "/v", WIN_VALUE_NAME, "/f")
+    private fun deleteValue(name: String) {
+        if (valueExists(name)) runReg("delete", WIN_RUN_KEY, "/v", name, "/f")
     }
 
-    private fun windowsRunValueExists(): Boolean =
-        runReg("query", WIN_RUN_KEY, "/v", WIN_VALUE_NAME) == 0
+    private fun valueExists(name: String): Boolean = runReg("query", WIN_RUN_KEY, "/v", name) == 0
 
     /** Runs `reg <args>` quietly and returns its exit code (or -1 on failure). */
     private fun runReg(vararg args: String): Int = runCatching {
@@ -192,14 +110,4 @@ X-GNOME-Autostart-enabled=true
 
     /** Escapes a REG_SZ value for a .reg file: backslashes and quotes are backslash-escaped. */
     private fun regEscape(s: String) = s.replace("\\", "\\\\").replace("\"", "\\\"")
-
-    // The HKCU\... short form works for `reg query`/`reg delete`, but .reg files need the long
-    // HKEY_CURRENT_USER form for the key path.
-    private val WIN_RUN_KEY_FULL =
-        "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"
-
-    private fun xmlEscape(s: String) = s
-        .replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
 }

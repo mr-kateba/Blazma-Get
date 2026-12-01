@@ -88,7 +88,6 @@ class ScheduleWindow(parent: Window, private val downloadId: Long) :
         syncStopControls()
 
         defaultCloseOperation = DISPOSE_ON_CLOSE
-        //isResizable = false
         size = Dimension(500, 460)
         setLocationRelativeTo(parent)
     }

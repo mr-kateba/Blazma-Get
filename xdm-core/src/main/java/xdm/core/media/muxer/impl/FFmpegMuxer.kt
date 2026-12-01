@@ -1,6 +1,5 @@
 package xdm.core.media.muxer.impl
 
-//import xdm.core.Config
 import xdm.core.media.muxer.Muxer
 import xdm.core.util.Logger
 import xdm.core.util.PlatformUtils
@@ -262,7 +261,6 @@ class FFmpegMuxer(private val appDir: String) : Muxer {
             get() = if (PlatformUtils.isWindows) mutableListOf(
                 "ffmpeg-x86.exe", "ffmpeg.exe"
             ) else listOf("ffmpeg")
-
 
         private fun findFFmpegBinary(appDir: String): String {
             val exeNames = execNames

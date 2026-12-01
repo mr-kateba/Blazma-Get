@@ -1,30 +1,16 @@
 package xdm.app.utils
 
-import xdm.app.OS
 import xdm.core.util.Logger
 
 /**
- * Prevents the OS from entering idle *system* sleep while downloads are active.
- *
- * Strategy (no JNI): hold a single long-lived helper process per platform. The OS releases
- * the sleep inhibitor automatically the instant that process exits, so even if XDM crashes
- * nothing is left dangling. We only block system idle-sleep, never the display.
- *
- *  - macOS:   `caffeinate -i -w <pid>` — `-i` inhibits idle sleep, `-w <pid>` makes caffeinate
- *             auto-exit when our JVM dies.
- *  - Windows: a `powershell.exe` process that P/Invokes `SetThreadExecutionState` with
- *             `ES_CONTINUOUS | ES_SYSTEM_REQUIRED`, then blocks on stdin. The execution state is
- *             per-process, so it clears the moment the process is destroyed.
- *  - Linux:   `systemd-inhibit --what=idle:sleep --mode=block cat` — a logind inhibitor lock held
- *             for the lifetime of the blocking `cat`. Falls back to the screensaver D-Bus ping if
- *             systemd-inhibit is unavailable.
- *
- * [acquire] and [release] are both idempotent and thread-safe.
+ * Keeps Windows from idle sleep while downloads run (the display may still turn off). A helper
+ * `powershell.exe` calls `SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)` and then
+ * blocks on stdin; the state belongs to that process, so it clears the moment it ends, even if
+ * the app crashes. [acquire] and [release] are idempotent and thread-safe.
  */
 object KeepAwake {
     private val lock = Any()
     private var process: Process? = null
-    private val os = detectOS()
 
     /** Ensure the sleep inhibitor is active. Safe to call repeatedly. */
     fun acquire() {
@@ -36,7 +22,7 @@ object KeepAwake {
                 Logger.error("KeepAwake: failed to start sleep inhibitor", e)
                 null
             }
-            if (process != null) Logger.info("KeepAwake: sleep inhibitor acquired ($os)")
+            if (process != null) Logger.info("KeepAwake: sleep inhibitor acquired")
         }
     }
 
@@ -52,20 +38,9 @@ object KeepAwake {
     }
 
     private fun startInhibitor(): Process {
-        val command = when (os) {
-            OS.MacOS -> listOf("caffeinate", "-i", "-w", ProcessHandle.current().pid().toString())
-            OS.Windows -> listOf(
-                "powershell.exe", "-NoProfile", "-NonInteractive", "-Command", WINDOWS_KEEP_AWAKE_SCRIPT
-            )
-            OS.Linux -> listOf(
-                "systemd-inhibit",
-                "--what=idle:sleep",
-                "--who=Blazma Get",
-                "--why=Download in progress",
-                "--mode=block",
-                "cat"
-            )
-        }
+        val command = listOf(
+            "powershell.exe", "-NoProfile", "-NonInteractive", "-Command", WINDOWS_KEEP_AWAKE_SCRIPT
+        )
         return ProcessBuilder(command)
             .redirectOutput(ProcessBuilder.Redirect.DISCARD)
             .redirectError(ProcessBuilder.Redirect.DISCARD)

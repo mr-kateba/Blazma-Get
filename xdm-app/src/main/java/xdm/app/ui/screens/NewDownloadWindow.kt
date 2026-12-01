@@ -59,7 +59,6 @@ class NewDownloadWindow : JDialog() {
             rowWeights = doubleArrayOf(0.0, 0.0, 0.0, 1.0, 0.0, Double.MIN_VALUE)
         }
         contentPane.layout = gridBagLayout
-        //contentPane.background = UIManager.getColor("Table.background")
 
         lbAddress = JLabel(text("ND_ADDRESS"))
         lbAddress.horizontalAlignment = SwingConstants.TRAILING
@@ -156,8 +155,6 @@ class NewDownloadWindow : JDialog() {
         contentPane.add(btnBrowse, gbcBtnBrowse)
 
         val lblFreeSpace = JLabel("---").apply {
-//            foreground = UIManager.getColor("ProgressBar.foreground")
-//            cursor = Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
             verticalAlignment = SwingConstants.TOP
         }
         val gbcLblIgnore = GridBagConstraints().apply {
@@ -256,45 +253,6 @@ class NewDownloadWindow : JDialog() {
         }
     }
 
-    //  private void downloadNow() {
-    //    var url = txtUrl.getText();
-    //    var file = txtFileName.getText();
-    //    if (StringUtils.isNullOrEmptyOrBlank(url)) {
-    //      JOptionPane.showMessageDialog(this, text("MSG_NO_URL"));
-    //      return;
-    //    }
-    //    if (!XDMUtils.validateURL(url)) {
-    //      JOptionPane.showMessageDialog(this, text("MSG_INVALID_URL"));
-    //      return;
-    //    }
-    //    if (StringUtils.isNullOrEmptyOrBlank(file)) {
-    //      JOptionPane.showMessageDialog(this, text("MSG_NO_FILE"));
-    //      return;
-    //    }
-    //    var keepFileName = !StringUtils.equalsIgnoreCase(txtFileName.getText(), originalFileName);
-    //    HttpSource source =
-    //        HttpSource.builder()
-    //            .id(UniqueID.get())
-    //            .url(url)
-    //            .fileName(file)
-    //            .autoSelectFolder(cmbSaveIn.getSelectedIndex() == 0)
-    //            .keepFileName(keepFileName)
-    //            .folder(
-    //                cmbSaveIn.getSelectedIndex() > 0
-    //                    ? cmbSaveIn.getItemAt(cmbSaveIn.getSelectedIndex())
-    //                    : null)
-    //            .build();
-    //    if (downloadInfo != null) {
-    //      if (downloadInfo.getRequestHeaders() != null) {
-    //        source.setHeaders(new HeaderCollection(downloadInfo.getRequestHeaders()));
-    //      }
-    //      if (downloadInfo.getCookie() != null) {
-    //        source.setCookies(downloadInfo.getCookie());
-    //      }
-    //    }
-    //    AppContext.INSTANCE.getDownloader().startDownload(source, true, -1);
-    //    dispose();
-    //  }
     private fun downloadNow(now: Boolean) {
         if (createDownload(now) != null) dispose()
     }
@@ -362,54 +320,6 @@ class NewDownloadWindow : JDialog() {
         size = dim
     }
 
-    //  public void showWindow(final HttpMetadata metadata) {
-    //    this.adjustSize();
-    //    this.setLocationRelativeTo(null);
-    //    modelSaveIn.addAll(AppContext.INSTANCE.getConfig().getRecentFolders());
-    //    if (AppContext.INSTANCE.getConfig().isAutoSelectFolder()) {
-    //      cmbSaveIn.setSelectedIndex(0);
-    //    } else {
-    //      cmbSaveIn.setSelectedIndex(AppContext.INSTANCE.getConfig().getFolderIndex() + 1);
-    //    }
-    //    if (metadata == null) {
-    //      var url = PlatformUtils.getClipBoardText();
-    //      if (!StringUtils.isNullOrEmptyOrBlank(url)) {
-    //        txtUrl.setText(url);
-    //      }
-    //    } else {
-    //      this.metadata = metadata;
-    //    }
-    //    this.setVisible(true);
-    //  }
-    //  public void showWindow(final BrowserDownloadInfo downloadInfo) {
-    //    this.adjustSize();
-    //    this.setLocationRelativeTo(null);
-    //    modelSaveIn.removeAllElements();
-    //    modelSaveIn.addAll(AppContext.INSTANCE.getConfig().getRecentFolders());
-    //    if (AppContext.INSTANCE.getConfig().isAutoSelectFolder()) {
-    //      cmbSaveIn.setSelectedIndex(0);
-    //    } else {
-    //      cmbSaveIn.setSelectedIndex(AppContext.INSTANCE.getConfig().getFolderIndex() + 1);
-    //    }
-    //    if (downloadInfo == null) {
-    //      var url = PlatformUtils.getClipBoardText();
-    //      if (url != null && XDMUtils.validateURL(url)) {
-    //        txtUrl.setText(url);
-    //      }
-    //    } else {
-    //      this.downloadInfo = downloadInfo;
-    //      this.txtUrl.setText(downloadInfo.getUrl());
-    //      this.txtFileName.setText(downloadInfo.getFileName());
-    //      if (this.downloadInfo.getFileName() != null) {
-    //        this.originalFileName = downloadInfo.getFileName();
-    //      }
-    //      var sz = downloadInfo.getFileSize();
-    //      if (sz != null) {
-    //        this.lblFileInfo.setText(FormatUtilities.formatSize(sz));
-    //      }
-    //    }
-    //    this.setVisible(true);
-    //  }
     private fun ignoreHost() {
         val url = taskInfo?.url ?: txtUrl.text
         val host = try {

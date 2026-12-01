@@ -54,9 +54,6 @@ fun logoIcon(size: Int): ImageIcon {
     return ImageIcon(BaseMultiResolutionImage(*variants.toTypedArray()))
 }
 
-/** The monochrome macOS tray glyph (black on transparent) at [size] px. */
-fun trayMacImage(size: Int): BufferedImage = scaleImage(loadImage("/images/xdm-tray-mac-88.png"), size, size)
-
 /** Gives every component the preferred size of the widest and tallest one among them. */
 fun sameWidth(vararg components: Component) {
     if (components.isEmpty()) return

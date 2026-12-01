@@ -127,21 +127,6 @@ class HttpDownloaderTask : ChunkController {
         this.maxChunk = config.maxSegments
     }
 
-//    constructor(
-//        id: Long,
-//        configDir: String,
-//        httpClient: PoolingHttpClient,
-//        host: DownloadHost,
-//        config: CoreConfig
-//    ) {
-//        this.context = loadState(id = id, configDir = configDir, http = httpClient, host = host).getOrThrow()
-//        this.configDir = configDir
-//        this.prgInfo = DownloadStatusInfo.ProgressInfo(id = context.id)
-//        this.throttle = SpeedLimiter(config)
-//        this.config = config
-//        this.maxChunk = config.maxSegments
-//    }
-
     private var lastUpdate: Long = 0
     private val progressTracker = ProgressTracker(singleFile = true)
     private val time = System.currentTimeMillis()

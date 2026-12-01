@@ -55,23 +55,7 @@ fun makeContext(
     )
 }
 
-//fun loadContext(
-//    id: Long,
-//    configDir: String,
-//    http: PoolingHttpClient,
-//    host: DownloadHost,
-//) = loadHlsState(id = id, configDir = configDir, http = http, host = host).getOrThrow()
-
 class HlsDownloaderTask : StreamingDownloaderTask {
-
-//    constructor(
-//        id: Long,
-//        configDir: String,
-//        http: PoolingHttpClient,
-//        host: DownloadHost,
-//        muxer: Muxer,
-//        config: CoreConfig
-//    ) : super(loadContext(id, configDir, http, host), configDir, muxer, config)
 
     constructor(
         taskInfo: HlsDownloadTaskInfo,
@@ -88,7 +72,6 @@ class HlsDownloaderTask : StreamingDownloaderTask {
     override fun initDownload(): DownloadStatusInfo.InitInfo? {
         val hlsContext = context as HlsTaskContext
         context.hasSeparateStreams = hlsContext.audioUrl != null
-        //val independent = context.independent //In case master playlist contain #EXT-X-INDEPENDENT-SEGMENTS
         val latch = CountDownLatch(if (context.hasSeparateStreams) 2 else 1)
         val videoManifestContent = AtomicReference<Iterator<String>>()
         val audioManifestContent = AtomicReference<Iterator<String>>()
@@ -297,7 +280,6 @@ class HlsDownloaderTask : StreamingDownloaderTask {
             chunk.encrypted = false
         }
     }
-
 
     private fun getCypherStream(input: InputStream, key: ByteArray, iv: ByteArray): InputStream {
         val cipher: Cipher = Cipher.getInstance("AES/CBC/PKCS5Padding")

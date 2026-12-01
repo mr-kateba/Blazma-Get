@@ -27,10 +27,13 @@ object UiLocale {
     /** Family name of the bundled font (IBM Plex Sans Arabic, SIL OFL), which also has Latin glyphs. */
     const val FONT_FAMILY = "IBM Plex Sans Arabic"
 
-    private val rtlLanguages = setOf("ar", "fa", "he", "ur")
+    /** The UI languages the app ships. */
+    val languages = setOf("ar", "en")
+
+    private val rtlLanguages = setOf("ar")
 
     /** Languages the bundled font covers; others keep FlatLaf's system font so no glyph is missing. */
-    private val bundledFontLanguages = setOf("ar", "en", "fa")
+    private val bundledFontLanguages = languages
 
     private val arabicRegions = setOf(
         "SA", "AE", "KW", "QA", "BH", "OM", "YE", "IQ", "JO", "SY", "LB", "PS",
@@ -75,11 +78,7 @@ object UiLocale {
      */
     fun useUiLocale(lang: String) {
         val system = Locale.getDefault()
-        val language = when (val base = baseLanguage(lang)) {
-            "tw" -> "zh"
-            "np" -> "ne"
-            else -> base
-        }
+        val language = baseLanguage(lang)
         val locale = runCatching {
             Locale.Builder().setLanguage(language).setRegion(system.country)
                 .setUnicodeLocaleKeyword("nu", "latn").build()

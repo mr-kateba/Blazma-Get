@@ -61,27 +61,7 @@ fun makeContext(
     )
 }
 
-//fun loadContext(
-//    id: Long,
-//    configDir: String,
-//    http: PoolingHttpClient,
-//    host: DownloadHost,
-//) = loadDashState(id = id, configDir = configDir, http = http, host = host).getOrThrow()
-
 class DashDownloaderTask : StreamingDownloaderTask {
-//    constructor(
-//        id: Long,
-//        configDir: String,
-//        http: PoolingHttpClient,
-//        host: DownloadHost,
-//        muxer: Muxer,
-//        config: CoreConfig
-//    ) : super(
-//        loadContext(id, configDir, http, host),
-//        configDir,
-//        muxer,
-//        config
-//    )
 
     constructor(
         taskInfo: DashDownloadTaskInfo,

@@ -16,7 +16,6 @@ fun getHeader(key: String, headers: Map<String, List<String>>?): String? {
     return values?.isNotEmpty()?.let { values[0] }
 }
 
-
 fun getContentLength(headers: Map<String, List<String>>?): Long? {
     // A malformed value is no length at all; it must not throw at the caller.
     return headers?.let { getHeader("content-length", headers)?.toLongOrNull() }
@@ -145,47 +144,3 @@ fun getFileName(url: String, contentDisposition: String? = null, contentType: St
     }
     return "FILE"
 }
-
-//fun getFileName(uri: String?): String {
-//    try {
-//        if (uri == null) return "FILE"
-//        if (uri == "/" || uri.isEmpty()) {
-//            return "FILE"
-//        }
-//        var str = uri
-//        var index = str.indexOf("?")
-//        if (index != -1) {
-//            str = str.substring(0, index)
-//        }
-//        if (str.endsWith("/")) {
-//            return getFileNameFromUrlHost(str)
-//        }
-//
-//        index = str.lastIndexOf("/")
-//        if(index!=-1){
-//            return
-//        }
-//        var path: String = uri
-//        if (x > -1) {
-//            path = uri.substring(x)
-//        }
-//        val qindex = path.indexOf("?")
-//        if (qindex > -1) {
-//            path = path.substring(0, qindex)
-//        }
-//        path = FileUtils.decodeFileName(path)
-//        if (path.isEmpty()) return "FILE"
-//        if (path == "/") return "FILE"
-//        return FileUtils.sanitizeFileName(path)
-//    } catch (e: Exception) {
-//        Logger.log(e)
-//        return "FILE"
-//    }
-//}
-//
-//fun getFileNameFromUrlHost(url: String): String {
-//    URL_PATTERN.find(url)?.let {
-//        if (it.groupValues.size > 1) return it.groupValues[1]
-//    }
-//    return "FILE"
-//}

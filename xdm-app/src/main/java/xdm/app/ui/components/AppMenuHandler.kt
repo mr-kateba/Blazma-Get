@@ -16,9 +16,6 @@ import xdm.app.utils.openFolderExternal
 import xdm.app.utils.setClipBoardText
 import xdm.core.downloaders.DownloadType
 import xdm.core.util.Logger
-//import xdman.Config
-//import xdman.constants.MessageBoxResult
-//import xdman.ui.components.BatchPatternDialog
 import java.awt.Window
 import java.io.FileInputStream
 import java.io.FileNotFoundException
@@ -79,7 +76,6 @@ object AppMenuHandler {
     }
 
     fun restartDownload(ent: DbRecord?) {
-        //    AppContext.INSTANCE.getDownloader().restartDownload(ent.getId());
     }
 
     fun resumeDownload(ent: DbRecord?) {
@@ -125,80 +121,21 @@ object AppMenuHandler {
     }
 
     fun stopQueue(name: String?) {
-        //    String queueId = "";
-        //    String[] arr = name.split(":");
-        //    if (arr.length > 1) {
-        //      queueId = arr[1].trim();
-        //    }
-        //    DownloadQueue q = XDMApp.getInstance().getQueueById(queueId);
-        //    if (q != null) {
-        //      q.stop();
-        //    }
     }
 
     fun showBatchPatternDialog() {
-        //BatchPatternDialog().isVisible = true
     }
 
     fun openTranslationPage() {
-        //XDMUtils.browseURL("https://github.com/subhra74/xdm/wiki/Submitting-translations-for-XDM")
     }
 
     fun openSupportPage() {
-        //XDMUtils.browseURL("https://github.com/subhra74/xdm/wiki")
     }
 
     fun openBugReportPage() {
-        //XDMUtils.browseURL("https://github.com/subhra74/xdm/issues")
     }
 
     fun optimizeRWin() {
-//        val cmbLang =
-//            JComboBox(
-//                arrayOf(
-//                    text("LBL_NET_OPT_DEF"),
-//                    text("LBL_NET_OPT_64"),
-//                    text("LBL_NET_OPT_128"),
-//                    text("LBL_NET_OPT_256")
-//                )
-//            )
-//        cmbLang.selectedIndex = 0
-//
-//        val prompt = text("LBL_NET_OPT_MSG")
-//
-//        val obj = arrayOfNulls<Any>(2)
-//        obj[0] = prompt
-//        obj[1] = cmbLang
-//
-//        when (Config.getInstance().tcpWindowSize) {
-//            64 -> cmbLang.setSelectedIndex(1)
-//            128 -> cmbLang.setSelectedIndex(2)
-//            256 -> cmbLang.setSelectedIndex(3)
-//            else -> cmbLang.setSelectedIndex(0)
-//        }
-//
-//        if (JOptionPane.showOptionDialog(
-//                null,
-//                obj,
-//                text("LBL_OPTIMIZE_NETWORK"),
-//                JOptionPane.OK_CANCEL_OPTION,
-//                JOptionPane.PLAIN_MESSAGE,
-//                null,
-//                null,
-//                null
-//            )
-//            == JOptionPane.OK_OPTION
-//        ) {
-//            val index = cmbLang.selectedIndex
-//            if (index != -1) {
-//                when (index) {
-//                    1 -> Config.getInstance().tcpWindowSize = 64
-//                    2 -> Config.getInstance().tcpWindowSize = 128
-//                    3 -> Config.getInstance().tcpWindowSize = 256
-//                    else -> Config.getInstance().tcpWindowSize = 0
-//                }
-//            }
-//        }
     }
 
     fun showBatchDialog(window: Window?) {
@@ -218,149 +155,24 @@ object AppMenuHandler {
     }
 
     fun openFile(window: AppWindow?) {
-        //    var items = window.getSelectedDownloads();
-        //    if (!items.isEmpty()) {
-        //      openFile(items.get(0), window);
-        //    }
     }
 
     fun showLanguageDlg(window: AppWindow?) {
-//        val langMap = Properties()
-//        var `in`: InputStream? = null
-//        try {
-//            `in` = AppMenuHandler::class.java.getResourceAsStream("/lang/map")
-//            if (`in` == null) {
-//                `in` = FileInputStream("lang/map")
-//            }
-//            langMap.load(InputStreamReader(`in`, Charset.forName("utf-8")))
-//        } catch (e: Exception) {
-//            Logger.error(e)
-//        } finally {
-//            if (`in` != null) {
-//                try {
-//                    `in`.close()
-//                } catch (e2: Exception) {
-//                }
-//            }
-//        }
-//
-//        var index = 0
-//
-//        val keyList = ArrayList(langMap.stringPropertyNames())
-//        val valList = Vector<String>()
-//
-//        for (i in keyList.indices) {
-//            val name = keyList[i]
-//            val `val` = langMap.getProperty(name)
-//            valList.add(`val`)
-//            if (name == Config.getInstance().language) {
-//                index = i
-//            }
-//        }
-//
-//        val cmbLang = JComboBox(valList)
-//        cmbLang.selectedIndex = index
-//
-//        val prompt = text("MSG_LANG1")
-//
-//        val obj = arrayOfNulls<Any>(3)
-//        obj[0] = prompt
-//        obj[1] = cmbLang
-//        obj[2] = text("MSG_LANG2")
-//
-//        if (JOptionPane.showOptionDialog(
-//                window,
-//                obj,
-//                text("MSG_LANG1"),
-//                JOptionPane.OK_CANCEL_OPTION,
-//                JOptionPane.PLAIN_MESSAGE,
-//                null,
-//                null,
-//                null
-//            )
-//            == JOptionPane.OK_OPTION
-//        ) {
-//            index = cmbLang.selectedIndex
-//            if (index != -1) {
-//                Config.getInstance().language = keyList[index]
-//            }
-//            val lang = langMap.getProperty(cmbLang.selectedItem.toString() + "")
-//            if (lang != null) Config.getInstance().language = lang
-//        }
     }
 
     fun changeFile(window: AppWindow?) {
-        //    var items = window.getSelectedDownloads();
-        //    if (items == null || items.isEmpty()) {
-        //      return;
-        //    }
-        //    var ent = items.get(0);
-        //    if (ent.getState() == XDMConstants.FINISHED) {
-        //      return;
-        //    }
-        //    JFileChooser jfc = new JFileChooser();
-        //    jfc.setSelectedFile(
-        //        new File(
-        //            XDMApp.getInstance().getOutputFolder(ent.getId()),
-        //            XDMApp.getInstance().getOutputFile(ent.getId(), false)));
-        //    if (jfc.showSaveDialog(window) == JFileChooser.APPROVE_OPTION) {
-        //      File f = jfc.getSelectedFile();
-        //      ent.setFolder(f.getParent());
-        //      ent.setFile(f.getName());
-        //      XDMApp.getInstance().fileNameChanged(ent.getId());
-        //    }
     }
 
     fun openRefreshPage(window: AppWindow?) {
-        //    var items = window.getSelectedDownloads();
-        //    if (items == null || items.isEmpty()) {
-        //      return;
-        //    }
-        //    DownloadEntry ent = items.get(0);
-        //    if (ent == null) {
-        //      return;
-        //    }
-        //    if (!(ent.getState() == XDMConstants.PAUSED || ent.getState() == XDMConstants.FAILED)) {
-        //      return;
-        //    }
-        //    try {
-        //      //      HttpMetadata md = HttpMetadata.load(ent.getId());
-        //      //				RefreshUrlPage rp = RefreshUrlPage.getPage(this);
-        //      //				rp.setDetails(md);
-        //      //				rp.showPanel();
-        //    } catch (Exception e2) {
-        //      Logger.log(e2);
-        //    }
     }
 
-
-
     fun startQueue(name: String?) {
-        //    String queueId = "";
-        //    String[] arr = name.split(":");
-        //    if (arr.length > 1) {
-        //      queueId = arr[1].trim();
-        //    }
-        //    DownloadQueue q = XDMApp.getInstance().getQueueById(queueId);
-        //    if (q != null) {
-        //      q.start();
-        //    }
     }
 
     fun showProgressWindow(window: AppWindow?) {
-        //    var items = window.getSelectedDownloads();
-        //    if (items == null || items.isEmpty()) {
-        //      return;
-        //    }
-        //    DownloadEntry ent = items.get(0);
-        //    XDMApp.getInstance().showPrgWnd(ent.getId());
     }
 
     fun deleteCompleted(window: AppWindow?) {
-        //    if (xdm.app.ui.components.MessageBox.confirm(
-        //        window, text("DEL_TITLE"), text("DEL_FINISHED_TEXT"))) {
-        //      XDMApp.getInstance().deleteCompleted();
-        //    }
     }
 
     fun copyUrl(record: DbRecord) {

@@ -275,7 +275,6 @@ private fun readDashContext(r: DataInputStream, http: PoolingHttpClient, host: D
 
 @Synchronized
 fun saveState(context: HttpTaskContext, configDir: String) {
-    //Logger.info(context)
     AtomicIO.writeTransacted("${context.id}.state", configDir, ownerOnly = true) { fs ->
         writeContext(context, fs)
     }.onFailure { Logger.error("XDM", "Error saving state", it) }
@@ -283,7 +282,6 @@ fun saveState(context: HttpTaskContext, configDir: String) {
 
 @Synchronized
 fun saveState(context: HlsTaskContext, configDir: String) {
-    //Logger.info(context)
     AtomicIO.writeTransacted("${context.id}.state", configDir, ownerOnly = true) { fs ->
         writeHlsContext(context, fs)
     }.onFailure { Logger.error("XDM", "Error saving state", it) }
@@ -291,7 +289,6 @@ fun saveState(context: HlsTaskContext, configDir: String) {
 
 @Synchronized
 fun saveState(context: DashTaskContext, configDir: String) {
-    //Logger.info(context)
     AtomicIO.writeTransacted("${context.id}.state", configDir, ownerOnly = true) { fs ->
         writeDashContext(context, fs)
     }.onFailure { Logger.error("XDM", "Error saving state", it) }

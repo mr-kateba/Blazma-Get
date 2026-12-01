@@ -9,7 +9,6 @@ import xdm.app.DbRecord
 import xdm.app.DownloadLinks
 import xdm.app.utils.getClipBoardText
 import xdm.app.I8N.text
-import xdm.app.OS
 import xdm.app.ui.components.AppMenuHandler
 import xdm.app.ui.components.AppToolBar
 import xdm.app.ui.components.FilterListPanel
@@ -21,8 +20,6 @@ import xdm.app.ui.components.FilterState
 import xdm.app.ui.Blazma
 import xdm.app.RecordStatus
 import xdm.app.update.UpdateChecker
-import xdm.app.utils.applyMacOSWindowCustomizations
-import xdm.app.utils.detectOS
 import xdm.core.util.Logger
 import java.awt.*
 import java.awt.event.ActionEvent
@@ -44,22 +41,15 @@ class AppWindow(image: Image) : JFrame(), ActionListener {
     private var statusBar = StatusBar()
     private var summaryTimer: Timer? = null
 
-
     init {
         title = XDM_WINDOW_TITLE
         iconImage = image
-        val os = detectOS()
-        if (os == OS.Windows) {
-            getRootPane().putClientProperty("JRootPane.titleBarBackground", UIManager.getColor("Table.background"))
-        } else if (os == OS.MacOS) {
-            applyMacOSWindowCustomizations(image)
-        }
+        getRootPane().putClientProperty("JRootPane.titleBarBackground", UIManager.getColor("Table.background"))
 
         setWindowSizeAndPosition()
         initWindow()
         checkForUpdates()
 
-        //ProgressWindow().isVisible = true
     }
 
     /**
@@ -258,9 +248,7 @@ class AppWindow(image: Image) : JFrame(), ActionListener {
         contentPane.removeAll()
         listView = MainListView()
         statusBar = StatusBar()
-        if (detectOS() == OS.Windows) {
-            getRootPane().putClientProperty("JRootPane.titleBarBackground", UIManager.getColor("Table.background"))
-        }
+        getRootPane().putClientProperty("JRootPane.titleBarBackground", UIManager.getColor("Table.background"))
         initWindow()
         contentPane.revalidate()
         contentPane.repaint()
@@ -278,7 +266,6 @@ class AppWindow(image: Image) : JFrame(), ActionListener {
     fun addDownloadInView(index: Int) {
         listView.rowAdded(index)
     }
-
 
     override fun actionPerformed(e: ActionEvent) {
         Logger.info("XDM", "Command: ${e.actionCommand}")
@@ -307,13 +294,10 @@ class AppWindow(image: Image) : JFrame(), ActionListener {
             } else if ("LBL_SHOW_PROGRESS" == name) {
                 AppMenuHandler.showProgressWindow(this)
             } else if ("MENU_RESTART" == name) {
-                //        AppMenuHandler.restartDownloads(this);
             } else if ("RESUME" == name || "MENU_RESUME" == name) {
-                //        AppMenuHandler.resumeDownloads(this);
             } else if ("CTX_OPEN_FILE" == name) {
                 AppMenuHandler.openFile(this)
             } else if ("CTX_OPEN_FOLDER" == name) {
-                //        AppMenuHandler.openFolder(this);
             } else if ("MENU_EXIT" == name) {
                 // XDMApp.getInstance().exit();
             } else if ("MENU_OPTIONS" == name || "OPTIONS" == name) {
@@ -321,14 +305,9 @@ class AppWindow(image: Image) : JFrame(), ActionListener {
             } else if ("MENU_REFRESH_LINK" == name) {
                 AppMenuHandler.openRefreshPage(this)
             } else if ("MENU_PROPERTIES" == name) {
-                //AppMenuHandler.showProperties(this)
             } else if ("MENU_BROWSER_INT" == name) {
                 // SettingsPage.getInstance().showPanel(this, "BTN_MONITORING");
             } else if ("MENU_SPEED_LIMITER" == name) {
-                //        int ret = SpeedLimiter.getSpeedLimit();
-                //        if (ret >= 0) {
-                //          Config.getInstance().setSpeedLimit(ret);
-                //        }
             } else if ("DESC_Q_TITLE" == name) {
                 // SettingsPage.getInstance().showPanel(this, "Q_MAN");
             } else if ("TOOL_DELETE" == name) {
@@ -337,28 +316,13 @@ class AppWindow(image: Image) : JFrame(), ActionListener {
             } else if ("MENU_DELETE_COMPLETED" == name) {
                 AppMenuHandler.deleteCompleted(this)
             } else if ("MENU_ABOUT" == name) {
-                //				AboutPage aboutPage = new AboutPage(this);
-                //				aboutPage.showPanel();
             } else if ("CTX_SAVE_AS" == name) {
                 AppMenuHandler.changeFile(this)
             } else if ("MENU_IMPORT" == name) {
-                //        JFileChooser jfc = new JFileChooser();
-                //        if (jfc.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
-                //          File file = jfc.getSelectedFile();
-                //          XDMApp.getInstance().loadDownloadList(file);
-                //        }
             } else if ("MENU_EXPORT" == name) {
-                //        JFileChooser jfc = new JFileChooser();
-                //        if (jfc.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
-                //          File file = jfc.getSelectedFile();
-                //          XDMApp.getInstance().saveDownloadList(file);
-                //        }
             } else if ("MENU_CONTENTS" == name) {
-                //        XDMUtils.browseURL(XDMApp.APP_WIKI_URL);
             } else if ("MENU_HOME_PAGE" == name) {
-                //        XDMUtils.browseURL(XDMApp.APP_HOME_URL);
             } else if ("MENU_UPDATE" == name) {
-                //        XDMUtils.browseURL(XDMApp.APP_UPDATE_CHK_URL + XDMApp.APP_VERSION);
             } else if ("MENU_LANG" == name) {
                 AppMenuHandler.showLanguageDlg(this)
             } else if ("MENU_BATCH_DOWNLOAD" == name) {
@@ -406,17 +370,12 @@ class AppWindow(image: Image) : JFrame(), ActionListener {
         val popupListener: PopupMenuListener =
             object : PopupMenuListener {
                 override fun popupMenuWillBecomeVisible(e: PopupMenuEvent) {
-//                    loadQueueMenu(startQMenu!!)
-//                    loadQueueMenu(stopQMenu!!)
                 }
 
                 override fun popupMenuWillBecomeInvisible(e: PopupMenuEvent) {}
 
                 override fun popupMenuCanceled(e: PopupMenuEvent) {}
             }
-
-//        startQMenu = addSubMenu("MENU_START_Q", dwn, popupListener)
-//        stopQMenu = addSubMenu("MENU_STOP_Q", dwn, popupListener)
 
         val tools = JMenu(text("MENU_TOOLS"))
 
@@ -469,8 +428,6 @@ class AppWindow(image: Image) : JFrame(), ActionListener {
         setSize(minOf(1040, screen.width * 9 / 10), minOf(640, screen.height * 85 / 100))
         minimumSize = Dimension(860, 520)
         setLocationRelativeTo(null)
-//        if (Config.getInstance().width < 0 || Config.getInstance().height < 0) setSize(800, 500)
-//        if (Config.getInstance().x < 0 || Config.getInstance().y < 0) setLocationRelativeTo(null)
     }
 
     private fun loadQueueMenu(menu: JMenu) {
@@ -482,50 +439,12 @@ class AppWindow(image: Image) : JFrame(), ActionListener {
     }
 
     private fun loadStopQueueMenu(menu: JMenu) {
-        //    menu.removeAll();
-        //    ArrayList<DownloadQueue> queues = XDMApp.getInstance().getQueueList();
-        //    for (int i = 0; i < queues.size(); i++) {
-        //      DownloadQueue q = queues.get(i);
-        //      if (q.isRunning()) {
-        //        JMenuItem mitem = new JMenuItem(q.getName());
-        //        mitem.setForeground(ColorResource.getLightFontColor());
-        //        mitem.setName("STOP:" + q.getQueueId());
-        //        mitem.addActionListener(this);
-        //        menu.add(mitem);
-        //      }
-        //    }
     }
 
     private fun loadStartQueueMenu(menu: JMenu) {
-        //    menu.removeAll();
-        //    ArrayList<DownloadQueue> queues = XDMApp.getInstance().getQueueList();
-        //    for (int i = 0; i < queues.size(); i++) {
-        //      DownloadQueue q = queues.get(i);
-        //      if (!q.isRunning()) {
-        //        JMenuItem mitem = new JMenuItem(q.getName());
-        //        mitem.setForeground(ColorResource.getLightFontColor());
-        //        mitem.setName("START:" + q.getQueueId());
-        //        mitem.addActionListener(this);
-        //        menu.add(mitem);
-        //      }
-        //    }
     }
 
     private fun createPopupMenu() {
-//        popupCtx = JPopupMenu()
-//        addMenuItem("CTX_OPEN_FILE", popupCtx!!)
-//        addMenuItem("CTX_OPEN_FOLDER", popupCtx!!)
-//        addMenuItem("CTX_SAVE_AS", popupCtx!!)
-//        addMenuItem("MENU_PAUSE", popupCtx!!)
-//        addMenuItem("MENU_RESUME", popupCtx!!)
-//        addMenuItem("MENU_DELETE_DWN", popupCtx!!)
-//        addMenuItem("MENU_REFRESH_LINK", popupCtx!!)
-//        addMenuItem("LBL_SHOW_PROGRESS", popupCtx!!)
-//        addMenuItem("CTX_COPY_URL", popupCtx!!)
-//        addMenuItem("CTX_COPY_FILE", popupCtx!!)
-//        addMenuItem("MENU_PROPERTIES", popupCtx!!)
-        //    popupCtx.setInvoker(listView.getComponent());
-        //    listView.installPopupMenu(popupCtx, this);
     }
 
     val selectedDownloads: List<DbRecord>

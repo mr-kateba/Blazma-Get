@@ -1,6 +1,5 @@
 package xdm.integration
 
-
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.descriptors.*
 import kotlinx.serialization.encoding.*
@@ -21,7 +20,6 @@ object BrowserIntegration {
     private val blockedHeaders = setOf(
         "accept",
         "if",
-//        "authorization",
         "proxy",
         "connection",
         "expect",
@@ -350,5 +348,4 @@ object IntAsStringSerializer : KSerializer<String> {
         }
     }
 }
-
-
+

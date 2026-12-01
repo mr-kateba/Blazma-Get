@@ -83,6 +83,15 @@ object AppContext {
                 Logger.info("First run: language ${config.lang}, enabling start-on-login")
                 config.runOnStartup = AutoStart.setEnabled(true)
                 config.save()
+            } else {
+                // Only Arabic and English remain; anyone on another language gets the default.
+                if (config.lang !in UiLocale.languages) {
+                    config.lang = UiLocale.defaultLanguage()
+                    config.save()
+                }
+                // Points the start-on-login entry at the current program file and drops the one
+                // left by Blazma Get, off the UI thread (it runs `reg`).
+                if (config.runOnStartup) Thread { AutoStart.refresh() }.apply { isDaemon = true }.start()
             }
 
             Logger.info("Setting up look-and-feel theme: ${config.theme}")

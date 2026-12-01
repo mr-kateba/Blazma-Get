@@ -101,14 +101,10 @@ class AboutDialog(owner: Window?) : JDialog(owner) {
         panel.add(license, gc)
         panel.add(website, gc)
 
-//        val sep = JSeparator().apply { maximumSize = Dimension(Int.MAX_VALUE, 1) }
-//        panel.add(sep, gc)
-
         panel.add(osInfo, gc)
         panel.add(javaInfo, gc)
 
         contentPane.add(panel)
-        //pack()
         setLocationRelativeTo(owner)
     }
 }

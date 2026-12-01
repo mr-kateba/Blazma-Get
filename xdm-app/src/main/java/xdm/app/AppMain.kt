@@ -11,9 +11,6 @@ import java.io.File
 import java.security.Security
 import javax.swing.UIManager
 
-//java -XX:+UseShenandoahGC -XX:+UnlockExperimentalVMOptions -XX:MinMetaspaceFreeRatio=1 -XX:MaxMetaspaceFreeRatio=2 -XX:ShenandoahGuaranteedGCInterval=30 -XX:ShenandoahUncommitDelay=10 -XX:+ClassUnloading -XX:+ClassUnloadingWithConcurrentMark  -XX:-DisableExplicitGC -XX:TieredStopAtLevel=1 -XX:CICompilerCount=1 -Xms4m -XX:-AlwaysActAsServerClassMachine -jar /Users/subhro/Documents/xdm-app.jar
-//java.exe  -XX:+UseZGC -XX:MinMetaspaceFreeRatio=1 -XX:MaxMetaspaceFreeRatio=2 -XX:ZCollectionInterval=30 -XX:ZUncommitDelay=10 -XX:+ClassUnloading -XX:+ClassUnloadingWithConcurrentMark -XX:-AlwaysPreTouch -XX:-ZProactive -XX:-DisableExplicitGC -XX:TieredStopAtLevel=1 -XX:CICompilerCount=1 -Xms4m -jar C:\Users\subhro\Desktop\xdm-app_5.jar
-//xdm-app -Xms5m -XX:MaxHeapFree=5m -XX:MaximumYoungGenerationSizePercent=5
 object AppMain {
     init {
         System.setProperty("http.KeepAlive.remainingData", "0")
@@ -36,16 +33,10 @@ object AppMain {
         File(configDir).mkdirs()
         Logger.init(File(configDir))
 
-        Logger.info("Use OKHttp..")
         Logger.info("loading...")
         Logger.info(System.getProperty("java.version") + " " + System.getProperty("os.version"))
 
         installConscrypt()
-
-        System.setProperty("apple.awt.application.appearance", "system")
-        System.setProperty("apple.laf.useScreenMenuBar", "true")
-        System.setProperty("apple.awt.application.name", APP_NAME)
-        System.setProperty("apple.awt.enableTemplateImages", "true")
 
         Logger.info("Creating dir: $tempDir")
         File(tempDir).mkdirs()
@@ -58,7 +49,6 @@ object AppMain {
             Thread {
                 while (true) {
                     Thread.sleep(15000)
-                    //Logger.info("XDM", "Triggering GC")
                     System.gc()
                 }
             }.apply {

@@ -179,9 +179,6 @@ class NewVideoDownloadWindow : JDialog() {
         contentPane.add(panel, gcPanel)
         panel.layout = BoxLayout(panel, BoxLayout.LINE_AXIS)
 
-//        val btnQueue = JButton(text("ND_QUEUE"))
-//        panel.add(btnQueue)
-
         panel.add(Box.createHorizontalGlue())
         val rigidArea1 = Box.createRigidArea(Dimension(80, 20))
         panel.add(rigidArea1)
@@ -212,7 +209,6 @@ class NewVideoDownloadWindow : JDialog() {
                 }
             })
     }
-
 
     private fun downloadNow() {
         val file = txtFileName.text

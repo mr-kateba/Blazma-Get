@@ -97,27 +97,9 @@ class MainListViewRow(
 
         icoUnchecked = createIcon(RemixIcon.CHECKBOX_BLANK_LINE, 18, Blazma.accentText)
         icoChecked = createIcon(RemixIcon.CHECKBOX_LINE, 18, Blazma.accentText)
-//        icoFile = createIcon(RemixIcon.FILE_ZIP_FILL, 16, Color.WHITE)
         icon = JLabel(defaultIcon)
         icon.border = EmptyBorder(9, 9, 9, 9)
-        //    icon.addMouseMotionListener(
-        //        new MouseAdapter() {
-        //          @Override
-        //          public void mouseMoved(MouseEvent e) {
-        //            if (editEntry != null && editEntry.isSelected()) {
-        //              return;
-        //            }
-        //            icon.setIcon(icoUnchecked);
-        //            //            var dim = icon.getSize();
-        //            //            var r = new Rectangle(dim.width / 2 - 7, dim.height / 2 - 7, 14,
         // 14);
-        //            //            if (r.contains(e.getPoint())) {
-        //            //              icon.setIcon(icoChecked);
-        //            //            } else {
-        //            //              icon.setIcon(icoUnchecked);
-        //            //            }
-        //          }
-        //        });
         icon.addMouseListener(
             object : MouseAdapter() {
                 override fun mouseEntered(e: MouseEvent) {
@@ -161,9 +143,6 @@ class MainListViewRow(
         // icon.setBackground(Color.ORANGE);
         p3.add(icon)
 
-        //      var chk = new JCheckBox();
-        //      chk.setBorder(new EmptyBorder(0, 0, 0, 8));
-        //      p4.add(chk);
         p4.add(p3)
 
         // p3.setBorder(new EmptyBorder(5,5,5,5));

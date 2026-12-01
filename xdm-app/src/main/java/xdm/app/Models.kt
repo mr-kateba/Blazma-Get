@@ -17,12 +17,6 @@ data class AppConfigData(
     var lang: String = "en"
 )
 
-enum class OS {
-    Windows,
-    Linux,
-    MacOS
-}
-
 enum class MessageBoxResult {
     YES,
     CANCEL,

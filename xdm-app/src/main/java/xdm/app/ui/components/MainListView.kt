@@ -1,6 +1,5 @@
 package xdm.app.ui.components
 
-
 import xdm.app.AppContext
 import xdm.app.DbRecord
 import xdm.app.DownloadCategory
@@ -8,7 +7,6 @@ import xdm.app.I8N.text
 import xdm.app.RecordStatus
 import xdm.app.utils.RemixIcon
 import xdm.app.utils.createIcon
-import xdm.app.utils.isMacPopupTrigger
 import xdm.app.utils.setClipBoardText
 import xdm.core.downloaders.DownloadType
 import xdm.core.downloaders.TaskInfoDB
@@ -40,13 +38,11 @@ class MainListView {
     private var editingRow = -1
     private val contextMenu: JPopupMenu
 
-    //    private lateinit var mSaveAs: JMenuItem
     private lateinit var mRefresh: JMenuItem
     private lateinit var mSchedule: JMenuItem
     private lateinit var mProgress: JMenuItem
     private lateinit var mCopyUrl: JMenuItem
 
-    //    private lateinit var mCopyFile: JMenuItem
     private lateinit var mProperty: JMenuItem
     var selectModeCallback: ((Boolean) -> Unit)? = null
 
@@ -196,19 +192,16 @@ class MainListView {
         val a = createMenuListener()
 
         val ctx = JPopupMenu()
-//        mSaveAs = addMenuItem("CTX_SAVE_AS", ctx, a)
         mRefresh = addMenuItem("MENU_REFRESH_LINK", ctx, a)
         mSchedule = addMenuItem("MENU_SCHEDULE", ctx, a)
         mProgress = addMenuItem("LBL_SHOW_PROGRESS", ctx, a)
         mCopyUrl = addMenuItem("CTX_COPY_URL", ctx, a)
-//        mCopyFile = addMenuItem("CTX_COPY_FILE", ctx, a)
         mProperty = addMenuItem("MENU_PROPERTIES", ctx, a)
         table.addMouseListener(
             object : MouseAdapter() {
                 override fun mouseReleased(me: MouseEvent) {
                     if (me.button == MouseEvent.BUTTON3 || SwingUtilities.isRightMouseButton(me)
                         || me.isPopupTrigger
-                        || isMacPopupTrigger(me)
                     ) {
                         if (table.rowCount < 1) return
                         if (table.selectedRows.isNotEmpty()) {
@@ -221,13 +214,11 @@ class MainListView {
     }
 
     private fun prepareMenu(contextMenu: JPopupMenu, entry: DbRecord) {
-//        mSaveAs.isVisible = entry.status != RecordStatus.FINISHED
         // yt-dlp downloads fetch fresh links on every run: nothing to refresh by hand.
         mRefresh.isVisible = entry.status == RecordStatus.PAUSED && !AppContext.refreshLinkInProgress.get() &&
             entry.downloadType != xdm.core.downloaders.DownloadType.YtDlp
         mSchedule.isVisible = entry.status == RecordStatus.PAUSED
         mProgress.isVisible = entry.status == RecordStatus.DOWNLOADING
-//        mCopyFile.isVisible = entry.status == RecordStatus.FINISHED
         contextMenu.putClientProperty("menu.context", entry)
     }
 
