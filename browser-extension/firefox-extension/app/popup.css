@@ -12,17 +12,17 @@
 }
 
 :root {
-    --bg: #121216;
-    --panel: #1C1C22;
-    --hover: #2E2E38;
-    --border: #2A2A33;
+    --bg: #0B0B0C;
+    --panel: #141416;
+    --hover: #232327;
+    --border: #2B2B2F;
     --outline: #C8C8CE;
-    --text: #F2F2F5;
-    --muted: #A0A0AB;
-    --accent: #FF6D00;
-    --accent-text: #FF8A1F;
-    --success: #34D399;
-    --danger: #FF5252;
+    --text: #F3F3F0;
+    --muted: #A6A6A0;
+    --accent: #F5C518;
+    --accent-text: #F5C518;
+    --success: #4CC38A;
+    --danger: #FF5A4E;
 }
 
 * {
@@ -154,7 +154,7 @@ svg {
     border: none;
     border-radius: 10px;
     background: var(--accent);
-    color: #F7F7F7;
+    color: #0B0B0C;
     font-weight: 700;
     padding: 9px 12px;
     display: flex;
@@ -189,7 +189,7 @@ svg {
 
 .count {
     background: var(--accent);
-    color: #F7F7F7;
+    color: #0B0B0C;
     border-radius: 999px;
     padding: 0 7px;
     font-size: 11px;
@@ -230,7 +230,7 @@ svg {
     width: 32px;
     height: 32px;
     border-radius: 9px;
-    background: rgba(255, 109, 0, .18);
+    background: rgba(245, 197, 24, .18);
     color: var(--accent-text);
     display: grid;
     place-items: center;

@@ -223,7 +223,8 @@ export default class App {
 
     updateActionIcon() {
         chrome.action.setIcon({ path: this.getActionIcon() });
-        chrome.action.setBadgeBackgroundColor({ color: "#FF6D00" });
+        chrome.action.setBadgeBackgroundColor({ color: "#F5C518" });
+        if (chrome.action.setBadgeTextColor) chrome.action.setBadgeTextColor({ color: "#0B0B0C" });
         this.withActiveTab(tab => {
             let len = this.videosForTab(tab ? tab.id + "" : this.activeTabId).length;
             // A count of the videos found, or a play mark on a page the quality picker handles.

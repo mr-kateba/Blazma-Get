@@ -134,7 +134,8 @@ class App {
 
     updateActionIcon() {
         chrome.browserAction.setIcon({ path: this.getActionIcon() });
-        chrome.browserAction.setBadgeBackgroundColor({ color: "#FF6D00" });
+        chrome.browserAction.setBadgeBackgroundColor({ color: "#F5C518" });
+        if (chrome.browserAction.setBadgeTextColor) chrome.browserAction.setBadgeTextColor({ color: "#0B0B0C" });
         this.withActiveTab(tab => {
             let tabId = tab ? tab.id + "" : this.activeTabId;
             let len = (this.videoList || []).filter(vid => !vid.tabId || vid.tabId == '-1' || vid.tabId == tabId).length;
