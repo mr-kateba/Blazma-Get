@@ -13,7 +13,7 @@ import java.net.URL
  * - [currentVersion]  the version this build identifies itself as.
  * - [updateCheckUrl]  endpoint that returns the latest release info (GitHub
  *                     releases API by default).
- * - [downloadUrl]     page opened when the user clicks the update button.
+ * - [downloadUrl]     release page, opened when the update cannot be installed in place.
  */
 @Serializable
 data class AppVersionConfig(
@@ -22,16 +22,32 @@ data class AppVersionConfig(
     val downloadUrl: String
 )
 
-/** Subset of the GitHub "latest release" response we care about. */
+/** A file attached to a GitHub release; [digest] is "sha256:<hex>" (GitHub computes it). */
 @Serializable
-private data class GithubRelease(
-    val tag_name: String = "",
+data class GithubAsset(
     val name: String = "",
-    val html_url: String = ""
+    val browser_download_url: String = "",
+    val size: Long = 0,
+    val digest: String? = null
 )
 
-/** Result handed to the UI when a newer release is found. */
-data class UpdateInfo(val latestVersion: String, val downloadUrl: String)
+/** Subset of the GitHub "latest release" response we care about. */
+@Serializable
+internal data class GithubRelease(
+    val tag_name: String = "",
+    val name: String = "",
+    val html_url: String = "",
+    val assets: List<GithubAsset> = emptyList()
+)
+
+/** The installer of a release: where to get it, its size and its SHA-256 (lowercase hex). */
+data class InstallerAsset(val name: String, val url: String, val size: Long, val sha256: String)
+
+/**
+ * Result handed to the UI when a newer release is found. [installer] is null when the release
+ * has no installer with a digest, and then only the release page can be opened.
+ */
+data class UpdateInfo(val latestVersion: String, val downloadUrl: String, val installer: InstallerAsset? = null)
 
 object UpdateChecker {
 
@@ -72,24 +88,53 @@ object UpdateChecker {
 
     private fun check(): UpdateInfo? {
         val config = loadConfig() ?: return null
-        val latest = fetchLatestVersion(config.updateCheckUrl) ?: return null
+        val release = fetchLatestRelease(config.updateCheckUrl) ?: return null
+        val latest = release.tag_name.ifBlank { release.name }.ifBlank { return null }
         return if (compareVersions(latest, config.currentVersion) > 0) {
             Logger.info("UPDATE", "Newer version available: $latest (current ${config.currentVersion})")
-            UpdateInfo(latestVersion = latest.removePrefix("v").removePrefix("V"), downloadUrl = config.downloadUrl)
+            UpdateInfo(
+                latestVersion = latest.removePrefix("v").removePrefix("V"),
+                downloadUrl = release.html_url.ifBlank { config.downloadUrl },
+                installer = pickInstaller(release.assets)
+            )
         } else {
             Logger.info("UPDATE", "Already up to date (current ${config.currentVersion}, latest $latest)")
             null
         }
     }
 
-    private fun fetchLatestVersion(url: String): String? {
+    /** The release body parsed, for tests and the checker. */
+    internal fun parseRelease(body: String): GithubRelease = json.decodeFromString<GithubRelease>(body)
+
+    /**
+     * The Windows installer among [assets] (`NakhlaGet-Setup-<v>.exe`), or null when there is
+     * none or GitHub gave no SHA-256 for it: an update is never run without a checksum.
+     */
+    fun pickInstaller(assets: List<GithubAsset>): InstallerAsset? {
+        val asset = assets.firstOrNull { INSTALLER_NAME.matches(it.name) } ?: return null
+        val sha = parseSha256(asset.digest) ?: return null
+        if (!asset.browser_download_url.startsWith("https://")) return null
+        return InstallerAsset(asset.name, asset.browser_download_url, asset.size, sha)
+    }
+
+    /** The hex part of a "sha256:<64 hex>" digest, lowercased, or null for anything else. */
+    fun parseSha256(digest: String?): String? {
+        val d = digest?.trim() ?: return null
+        if (!d.startsWith("sha256:", ignoreCase = true)) return null
+        val hex = d.substring(7).lowercase()
+        return hex.takeIf { it.length == 64 && it.all { c -> c in '0'..'9' || c in 'a'..'f' } }
+    }
+
+    private val INSTALLER_NAME = Regex("""NakhlaGet-Setup-[0-9][0-9A-Za-z.\-]*\.exe""")
+
+    private fun fetchLatestRelease(url: String): GithubRelease? {
         val conn = (URL(url).openConnection() as HttpURLConnection).apply {
             requestMethod = "GET"
             connectTimeout = 10_000
             readTimeout = 10_000
             instanceFollowRedirects = true
             // GitHub's API rejects requests without a User-Agent.
-            setRequestProperty("User-Agent", "Blazma-Get-Update-Checker")
+            setRequestProperty("User-Agent", "Nakhla-Get-Updater")
             setRequestProperty("Accept", "application/vnd.github+json")
         }
         try {
@@ -98,9 +143,7 @@ object UpdateChecker {
                 return null
             }
             val body = conn.inputStream.use { it.readBytes().decodeToString() }
-            val release = json.decodeFromString<GithubRelease>(body)
-            val tag = release.tag_name.ifBlank { release.name }
-            return tag.ifBlank { null }
+            return parseRelease(body)
         } finally {
             conn.disconnect()
         }

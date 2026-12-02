@@ -44,7 +44,7 @@ object BrowserIntegration {
 
     /**
      * Sent by a second launch of the app: brings this instance's window to the front. The reply
-     * body identifies Blazma Get, so a different program on the same port (XDM) is not mistaken
+     * body identifies Nakhla Get, so a different program on the same port (XDM) is not mistaken
      * for a running copy.
      */
     const val SHOW_PATH = "/show"
@@ -207,7 +207,7 @@ object BrowserIntegration {
             }
             removeBlockedHeaders(extMsg)
             extMsg.url?.let { url ->
-                // "Download with Blazma Get" on a link to a video page: pick a quality with yt-dlp.
+                // "Download with Nakhla Get" on a link to a video page: pick a quality with yt-dlp.
                 if (xdm.app.ytdlp.YtDlpSites.isVideoPage(url)) {
                     AppContext.app.showYtDlpWindow(url, null)
                 } else {

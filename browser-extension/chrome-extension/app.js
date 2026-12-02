@@ -4,7 +4,7 @@ import RequestWatcher from './request-watcher.js';
 import Connector from './connector.js';
 
 /**
- * Video pages Blazma Get downloads with yt-dlp (quality picker), kept in sync with YtDlpSites.kt.
+ * Video pages Nakhla Get downloads with yt-dlp (quality picker), kept in sync with YtDlpSites.kt.
  */
 const VIDEO_PAGES = [
     /^https?:\/\/(www\.|m\.|music\.)?youtube\.com\/(watch\?.*v=|shorts\/|live\/|embed\/|playlist\?.*list=)/i,
@@ -324,7 +324,7 @@ export default class App {
         }
         else if (request.type === "launch") {
             // Registered by the Windows installer; the app shows its window when started this way.
-            chrome.tabs.create({ url: "blazma-get://open" });
+            chrome.tabs.create({ url: "nakhla-get://open" });
         }
         else if (request.type === "cmd") {
             this.userDisabled = request.enabled === false;
@@ -387,9 +387,9 @@ export default class App {
     menuTitle(kind) {
         const arabic = (chrome.i18n.getUILanguage() || "").toLowerCase().startsWith("ar");
         if (kind === "image") {
-            return arabic ? "تحميل الصورة بـ Blazma Get" : "Download image with Blazma Get";
+            return arabic ? "تحميل الصورة بـ Nakhla Get" : "Download image with Nakhla Get";
         }
-        return arabic ? "تحميل بـ Blazma Get" : "Download with Blazma Get";
+        return arabic ? "تحميل بـ Nakhla Get" : "Download with Nakhla Get";
     }
 
     attachContextMenu() {

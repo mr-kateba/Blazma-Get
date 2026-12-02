@@ -17,7 +17,7 @@ import xdm.app.ui.components.UpdatePanel
 import xdm.app.ui.components.SegmentedTabs
 import xdm.app.ui.components.StatusBar
 import xdm.app.ui.components.FilterState
-import xdm.app.ui.Blazma
+import xdm.app.ui.Nakhla
 import xdm.app.RecordStatus
 import xdm.app.update.UpdateChecker
 import xdm.core.util.Logger
@@ -60,17 +60,17 @@ class AppWindow(image: Image) : JFrame(), ActionListener {
         UpdateChecker.checkForUpdate { info ->
             if (info != null) {
                 SwingUtilities.invokeLater {
-                    updatePanel.showUpdate(info.latestVersion, info.downloadUrl)
+                    updatePanel.showUpdate(info)
                 }
             }
         }
     }
 
     private fun initWindow() {
-        // Orange section title, like Blazma Boost's group headers.
+        // Page title in the heading font.
         val pageTitle = JLabel().apply {
-            font = font.deriveFont(Font.BOLD, font.size2D + 7f)
-            foreground = Blazma.accentText
+            font = Nakhla.headingFont(font, font.size2D + 7f)
+            foreground = Nakhla.text
         }
         val filterPanel = FilterListPanel(
             categoryChanged = {
@@ -122,13 +122,13 @@ class AppWindow(image: Image) : JFrame(), ActionListener {
             add(listView.component)
             add(statusBar, BorderLayout.SOUTH)
             border = EmptyBorder(7, 0, 0, 0)
-            background = Blazma.background
+            background = Nakhla.background
         }
         startSummaryTimer()
 
         // Keep the black top border in the dark theme (as before); use FlatLaf's
         // border color in the light theme so it isn't a harsh black line.
-        val topBorderColor = Blazma.border
+        val topBorderColor = Nakhla.border
         val splitPane = JSplitPane(JSplitPane.HORIZONTAL_SPLIT).apply {
             border = MatteBorder(1, 0, 0, 0, topBorderColor)
             if (UiLocale.isRtl) {
@@ -151,7 +151,7 @@ class AppWindow(image: Image) : JFrame(), ActionListener {
                 leftComponent = filterPanel.component
                 rightComponent = panel
             }
-            background = Blazma.background
+            background = Nakhla.background
             dividerSize = 1
         }
         add(splitPane, BorderLayout.CENTER)
@@ -200,13 +200,13 @@ class AppWindow(image: Image) : JFrame(), ActionListener {
                 override fun actionPerformed(e: ActionEvent) = action()
             })
         }
-        bind(KeyStroke.getKeyStroke(KeyEvent.VK_N, menuKey), "blazma.new") { app.addDownload(null) }
+        bind(KeyStroke.getKeyStroke(KeyEvent.VK_N, menuKey), "nakhla.new") { app.addDownload(null) }
         // Text fields handle their own Ctrl+V and Delete first, so these only fire on the list.
-        bind(KeyStroke.getKeyStroke(KeyEvent.VK_V, menuKey), "blazma.paste") {
+        bind(KeyStroke.getKeyStroke(KeyEvent.VK_V, menuKey), "nakhla.paste") {
             getClipBoardText()?.let { DownloadLinks.extract(it).firstOrNull() }
                 ?.let { app.addDownloadFromUrl(it) }
         }
-        bind(KeyStroke.getKeyStroke(KeyEvent.VK_DELETE, 0), "blazma.delete") {
+        bind(KeyStroke.getKeyStroke(KeyEvent.VK_DELETE, 0), "nakhla.delete") {
             val selected = listView.selectedItems
             if (selected.isNotEmpty()) AppMenuHandler.deleteSelectedDownloads(selected, this)
         }

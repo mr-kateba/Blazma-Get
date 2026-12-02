@@ -1,6 +1,6 @@
 package xdm.app.ui.components
 
-import xdm.app.ui.Blazma
+import xdm.app.ui.Nakhla
 import java.awt.Cursor
 import java.awt.Dimension
 import java.awt.Font
@@ -23,8 +23,8 @@ private fun Graphics.smooth(): Graphics2D = (create() as Graphics2D).apply {
 }
 
 /**
- * The main call to action ("New"), filled with the Blazma orange like the selected button of
- * Blazma Boost. Painted by hand because FlatLaf draws buttons inside a toolbar flat.
+ * The main call to action ("New"): the one yellow button on the screen, ink text. Painted by
+ * hand because FlatLaf draws buttons inside a toolbar flat.
  */
 class PrimaryButton(text: String, icon: Icon? = null) : JButton(text, icon) {
     private var hovered = false
@@ -34,7 +34,7 @@ class PrimaryButton(text: String, icon: Icon? = null) : JButton(text, icon) {
         isBorderPainted = false
         isFocusPainted = false
         isOpaque = false
-        foreground = Blazma.onAccent
+        foreground = Nakhla.onAccent
         font = font.deriveFont(Font.BOLD)
         iconTextGap = 8
         border = EmptyBorder(7, 14, 7, 14)
@@ -47,13 +47,13 @@ class PrimaryButton(text: String, icon: Icon? = null) : JButton(text, icon) {
 
     override fun paintComponent(g: Graphics) {
         val g2 = g.smooth()
-        val base = Blazma.accent
+        val base = Nakhla.accent
         g2.color = when {
             model.isPressed -> base.darker()
-            hovered -> base.brighter()
+            hovered -> Nakhla.accentHover
             else -> base
         }
-        g2.fillRoundRect(0, 0, width, height, Blazma.BUTTON_ARC, Blazma.BUTTON_ARC)
+        g2.fillRoundRect(0, 0, width, height, Nakhla.BUTTON_ARC, Nakhla.BUTTON_ARC)
         g2.dispose()
         super.paintComponent(g)
     }
@@ -62,8 +62,8 @@ class PrimaryButton(text: String, icon: Icon? = null) : JButton(text, icon) {
 }
 
 /**
- * A Blazma Boost key: dark fill, light outline, lighter under the mouse. Used for the toolbar's
- * secondary actions next to the orange [PrimaryButton].
+ * A flat secondary button: raised fill, 1 px line, lighter under the mouse. Used for the
+ * toolbar's secondary actions next to the yellow [PrimaryButton].
  */
 open class KeyButton(text: String? = null, icon: Icon? = null) : JButton(text, icon) {
     protected var hovered = false
@@ -73,7 +73,7 @@ open class KeyButton(text: String? = null, icon: Icon? = null) : JButton(text, i
         isBorderPainted = false
         isFocusPainted = false
         isOpaque = false
-        foreground = Blazma.text
+        foreground = Nakhla.text
         iconTextGap = 8
         border = if (text.isNullOrEmpty()) EmptyBorder(7, 8, 7, 8) else EmptyBorder(7, 12, 7, 12)
         cursor = Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
@@ -84,7 +84,7 @@ open class KeyButton(text: String? = null, icon: Icon? = null) : JButton(text, i
     }
 
     override fun paintComponent(g: Graphics) {
-        Blazma.paintButton(g, 0, 0, width, height, selected = false, hovered = hovered || model.isPressed)
+        Nakhla.paintButton(g, 0, 0, width, height, selected = false, hovered = hovered || model.isPressed)
         super.paintComponent(g)
     }
 
@@ -92,8 +92,8 @@ open class KeyButton(text: String? = null, icon: Icon? = null) : JButton(text, i
 }
 
 /**
- * A [KeyButton] that stays on: outlined in orange with orange text while selected, like the
- * quick speed limit.
+ * A [KeyButton] that stays on: a yellow line and accent text while selected, like the quick
+ * speed limit.
  */
 class KeyToggle : javax.swing.JToggleButton() {
     private var hovered = false
@@ -113,13 +113,12 @@ class KeyToggle : javax.swing.JToggleButton() {
     }
 
     override fun paintComponent(g: Graphics) {
-        foreground = if (isSelected) Blazma.accentText else Blazma.text
-        Blazma.paintButton(g, 0, 0, width, height, selected = false, hovered = hovered)
+        foreground = if (isSelected) Nakhla.accentText else Nakhla.text
+        Nakhla.paintButton(g, 0, 0, width, height, selected = false, hovered = hovered)
         if (isSelected) {
             val g2 = g.smooth()
-            g2.color = Blazma.accent
-            g2.stroke = java.awt.BasicStroke(1.4f)
-            g2.drawRoundRect(0, 0, width - 1, height - 1, Blazma.BUTTON_ARC, Blazma.BUTTON_ARC)
+            g2.color = Nakhla.accent
+            g2.drawRoundRect(0, 0, width - 1, height - 1, Nakhla.BUTTON_ARC, Nakhla.BUTTON_ARC)
             g2.dispose()
         }
         super.paintComponent(g)
@@ -129,7 +128,7 @@ class KeyToggle : javax.swing.JToggleButton() {
 }
 
 /**
- * A segmented control (All | Incomplete | Completed) with an orange thumb that slides to the
+ * A segmented control (All | Incomplete | Completed) with a raised thumb that slides to the
  * chosen segment. Each segment can show a count next to its label.
  */
 class SegmentedTabs(
@@ -224,27 +223,26 @@ class SegmentedTabs(
 
     override fun paintComponent(g: Graphics) {
         val g2 = g.smooth()
-        val arc = Blazma.RADIUS + 2
-        g2.color = Blazma.panel
+        val arc = Nakhla.BUTTON_ARC
+        g2.color = Nakhla.panel
         g2.fillRoundRect(0, 0, width - 1, height - 1, arc, arc)
-        g2.color = Blazma.outline
-        g2.stroke = java.awt.BasicStroke(1.2f)
+        g2.color = Nakhla.border
         g2.drawRoundRect(0, 0, width - 1, height - 1, arc, arc)
 
         val xs = segmentXs()
         val ws = segmentWidths()
         if (thumbX < 0 || !timer.isRunning && thumbX != xs[selectedIndex].toFloat()) thumbX = xs[selectedIndex].toFloat()
-        g2.color = Blazma.accent
-        g2.fillRoundRect(thumbX.toInt(), INSET, ws[selectedIndex], height - INSET * 2, Blazma.RADIUS, Blazma.RADIUS)
+        g2.color = Nakhla.buttonHover
+        g2.fillRoundRect(thumbX.toInt(), INSET, ws[selectedIndex], height - INSET * 2, arc, arc)
 
         val fm = g2.getFontMetrics(font)
         g2.font = font
         val baseline = (height - fm.height) / 2 + fm.ascent
         labels.indices.forEach { i ->
             g2.color = when {
-                i == selectedIndex -> Blazma.onAccent
-                i == hoverIndex -> Blazma.text
-                else -> Blazma.muted
+                i == selectedIndex -> Nakhla.text
+                i == hoverIndex -> Nakhla.text
+                else -> Nakhla.muted
             }
             val text = segmentText(i)
             g2.drawString(text, xs[i] + (ws[i] - fm.stringWidth(text)) / 2, baseline)
@@ -265,7 +263,7 @@ fun padding(top: Int, start: Int, bottom: Int, end: Int): Insets =
 
 /**
  * Bottom bar of the main window: total download speed and how many downloads are running,
- * queued and finished, like the stat strip of blazma.nt.
+ * queued and finished.
  */
 class StatusBar : javax.swing.JPanel(java.awt.FlowLayout(java.awt.FlowLayout.LEADING, 18, 0)) {
     private val speed = javax.swing.JLabel()
@@ -274,16 +272,16 @@ class StatusBar : javax.swing.JPanel(java.awt.FlowLayout(java.awt.FlowLayout.LEA
     private val done = javax.swing.JLabel()
 
     init {
-        background = Blazma.background
+        background = Nakhla.background
         border = javax.swing.BorderFactory.createCompoundBorder(
-            javax.swing.border.MatteBorder(1, 0, 0, 0, Blazma.border),
+            javax.swing.border.MatteBorder(1, 0, 0, 0, Nakhla.border),
             EmptyBorder(7, 4, 7, 4)
         )
         speed.font = speed.font.deriveFont(Font.BOLD)
-        speed.foreground = Blazma.accentText
-        speed.icon = xdm.app.utils.createIcon(xdm.app.utils.RemixIcon.SPEED_LINE, 16, Blazma.accentText)
+        speed.foreground = Nakhla.text
+        speed.icon = xdm.app.utils.createIcon(xdm.app.utils.RemixIcon.SPEED_LINE, 16, Nakhla.muted)
         speed.iconTextGap = 6
-        listOf(active, queued, done).forEach { it.foreground = Blazma.muted }
+        listOf(active, queued, done).forEach { it.foreground = Nakhla.muted }
         add(speed)
         add(active)
         add(queued)
@@ -301,6 +299,6 @@ class StatusBar : javax.swing.JPanel(java.awt.FlowLayout(java.awt.FlowLayout.LEA
         active.text = "● " + xdm.app.I8N.text("SB_ACTIVE").format(running.size)
         queued.text = "● " + xdm.app.I8N.text("SB_QUEUED").format(records.count { it.status == xdm.app.RecordStatus.READY })
         done.text = "● " + xdm.app.I8N.text("SB_DONE").format(records.count { it.status == xdm.app.RecordStatus.FINISHED })
-        active.foreground = if (running.isEmpty()) Blazma.muted else Blazma.success
+        active.foreground = if (running.isEmpty()) Nakhla.muted else Nakhla.success
     }
 }

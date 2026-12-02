@@ -90,7 +90,7 @@ object AppContext {
                     config.save()
                 }
                 // Points the start-on-login entry at the current program file and drops the one
-                // left by Blazma Get, off the UI thread (it runs `reg`).
+                // left by Blazma Get (1.3.x and older), off the UI thread (it runs `reg`).
                 if (config.runOnStartup) Thread { AutoStart.refresh() }.apply { isDaemon = true }.start()
             }
 
@@ -110,7 +110,7 @@ object AppContext {
                     downloader.autoResume.restore { id -> db.getById(id)?.status == RecordStatus.PAUSED }
                 },
                 {
-                    // Port taken: usually Blazma Get is already running (closing the window only
+                    // Port taken: usually Nakhla Get is already running (closing the window only
                     // hides it in the tray). Bring that copy to the front instead of exiting silently.
                     SingleInstance.handOff()
                 })

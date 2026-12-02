@@ -33,7 +33,7 @@ object AutoStart {
 
     /**
      * Rewrites the Run value with the current executable when autostart is on. Called at every
-     * start: an update from Blazma Get renames the program file, so the old value would point at
+     * start: an update from Nakhla Get renames the program file, so the old value would point at
      * a file that is gone.
      */
     fun refresh() {

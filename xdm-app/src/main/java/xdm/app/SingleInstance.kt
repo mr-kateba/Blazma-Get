@@ -9,14 +9,14 @@ import javax.swing.SwingUtilities
 import kotlin.system.exitProcess
 
 /**
- * Runs when the browser-integration port is already taken. If the owner is another Blazma Get,
+ * Runs when the browser-integration port is already taken. If the owner is another Nakhla Get,
  * it is asked to show its window and this launch exits; otherwise the user is told why the app
  * cannot start (typically XDM itself running on the same port).
  */
 object SingleInstance {
     fun handOff() {
         if (askRunningCopyToShow()) {
-            Logger.info("Blazma Get is already running; showed its window")
+            Logger.info("Nakhla Get is already running; showed its window")
             exitProcess(0)
         }
         Logger.error("Port ${AppContext.INTEGRATION_PORT} is used by another program")

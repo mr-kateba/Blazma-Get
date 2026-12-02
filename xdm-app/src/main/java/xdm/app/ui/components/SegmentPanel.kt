@@ -42,7 +42,7 @@ class SegmentPanel : JComponent() {
         g2.paint = UIManager.getColor("ProgressBar.background")
         g2.fillRect(0, 0, getWidth(), getHeight())
         val originalClip = g2.clip
-        val clipShape = RoundRectangle2D.Double(0.0, 0.0, getWidth().toDouble(), getHeight().toDouble(), 5.0, 5.0)
+        val clipShape = RoundRectangle2D.Double(0.0, 0.0, getWidth().toDouble(), getHeight().toDouble(), 4.0, 4.0)
         g2.clip = clipShape
         try {
             g2.fillRect(0, 0, getWidth(), getHeight())

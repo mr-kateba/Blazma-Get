@@ -40,14 +40,9 @@ import javax.swing.UIManager
 
 class DownloadCompleteWindow : JDialog() {
 
-    private val accent: Color = UIManager.getColor("Component.focusColor")
-        ?: UIManager.getColor("ProgressBar.foreground")
-        ?: Color(0x3B82F6)
-    private val mutedFg: Color = UIManager.getColor("Label.disabledForeground")
-        ?: Color(0x9AA0A6)
-    private val cardBg: Color = UIManager.getColor("Table.background")
-        ?: UIManager.getColor("TextField.background")
-        ?: Color(0x2B2B2B)
+    private val accent: Color = xdm.app.ui.Nakhla.accentText
+    private val mutedFg: Color = xdm.app.ui.Nakhla.muted
+    private val cardBg: Color = xdm.app.ui.Nakhla.panel
 
     private val txtFolderPath = UiLocale.keepLtr(borderlessField())
     private val txtFileName = borderlessField()
@@ -130,7 +125,7 @@ class DownloadCompleteWindow : JDialog() {
             Toolkit.getDefaultToolkit().systemClipboard
                 .setContents(StringSelection(source.text), null)
             val original = icon
-            icon = createIcon(RemixIcon.CHECKBOX_CIRCLE_FILL, 16, xdm.app.ui.Blazma.success)
+            icon = createIcon(RemixIcon.CHECKBOX_CIRCLE_FILL, 16, xdm.app.ui.Nakhla.success)
             Timer(1100) { icon = original }.apply { isRepeats = false }.start()
         }
     }
@@ -144,7 +139,7 @@ class DownloadCompleteWindow : JDialog() {
         val card = JPanel(GridBagLayout()).apply {
             background = cardBg
             border = EmptyBorder(UiLocale.mirrored(12, 14, 12, 8))
-            putClientProperty("FlatLaf.style", "arc: 16")
+            putClientProperty("FlatLaf.style", "arc: 8")
         }
 
         fun row(gridY: Int, captionKey: String, field: JTextField, top: Int) {
@@ -181,7 +176,7 @@ class DownloadCompleteWindow : JDialog() {
 
         val header = Box(BoxLayout.PAGE_AXIS).apply {
             alignmentX = Component.CENTER_ALIGNMENT
-            add(JLabel(createIcon(RemixIcon.CHECKBOX_CIRCLE_FILL, 44, xdm.app.ui.Blazma.success)).apply {
+            add(JLabel(createIcon(RemixIcon.CHECKBOX_CIRCLE_FILL, 44, xdm.app.ui.Nakhla.success)).apply {
                 alignmentX = Component.CENTER_ALIGNMENT
             })
             add(Box.createVerticalStrut(10))

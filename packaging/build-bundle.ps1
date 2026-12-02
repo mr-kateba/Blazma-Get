@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Builds a self-contained Blazma Get bundle (trimmed JRE + app) on Windows.
+  Builds a self-contained Nakhla Get bundle (trimmed JRE + app) on Windows.
 .DESCRIPTION
   PowerShell counterpart of packaging/build-bundle.sh. Requires JDK 17+ (21+
   recommended) and Maven on PATH. For msi/exe output, WiX v3 must be installed.
@@ -67,8 +67,8 @@ $JavaOptions = @(
   '-Djdk.nio.maxCachedBufferSize=262144'
 )
 
-$AppName    = 'BlazmaGet'
-$Vendor     = 'Blazma'
+$AppName    = 'NakhlaGet'
+$Vendor     = 'Nakhla'
 $MainClass  = 'xdm.app.AppMain'
 $MainJar    = 'xdm-app.jar'
 $BuildDir   = Join-Path $ProjectRoot 'build'
@@ -128,7 +128,7 @@ if ([int]$specVersion -ge 22) { $JavaOptions += '--enable-native-access=ALL-UNNA
 if ([int]$specVersion -ge 25) { $JavaOptions += '-XX:+UseCompactObjectHeaders' }
 foreach ($o in $JavaOptions) { $args += @('--java-options', $o) }
 
-$icon = Join-Path $PSScriptRoot 'icons\blazma-get.ico'
+$icon = Join-Path $PSScriptRoot 'icons\nakhla-get.ico'
 if (Test-Path $icon) { $args += @('--icon', $icon) }
 if ($Type -ne 'app-image') {
   $args += @(

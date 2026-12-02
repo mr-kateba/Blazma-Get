@@ -1,7 +1,6 @@
 package xdm.app.ui.components
 
-import xdm.app.ui.Blazma
-import java.awt.BasicStroke
+import xdm.app.ui.Nakhla
 import java.awt.Color
 import java.awt.Component
 import java.awt.Font
@@ -15,31 +14,26 @@ import javax.swing.SwingConstants
 import javax.swing.border.EmptyBorder
 
 /**
- * Sidebar entries drawn like Blazma Boost's navigation: dark keys with a light outline and the
- * label centered, the selected one solid orange with light text. The resting fill and the hover
- * fill are painted by [HoverPillList] underneath, so the hover can slide between rows.
+ * Sidebar entries as a plain text list: the selected one sits on a raised fill with a 3 px yellow
+ * edge on its leading side. The hover fill is painted by [HoverPillList] underneath, so it can
+ * slide between rows.
  */
 class FilterListRenderer : ListCellRenderer<FilterItem> {
     companion object {
         /** Hover fill behind an entry (drawn by [HoverPillList]). */
-        fun pillColor(): Color = Blazma.buttonHover
+        fun pillColor(): Color = Nakhla.buttonHover
 
-        /** A 40 px key plus Blazma Boost's 6 px gap below it. */
-        const val ROW_HEIGHT = 46
-        const val GAP = 3
+        const val ROW_HEIGHT = 40
+        const val GAP = 1
 
-        /** The resting face of an unselected entry, painted under the hover pill. */
-        fun paintRest(g: Graphics2D, x: Int, y: Int, w: Int, h: Int) {
-            g.color = Blazma.panel
-            g.fillRoundRect(x, y + GAP, w, h - GAP * 2, Blazma.BUTTON_ARC, Blazma.BUTTON_ARC)
-        }
+        /** The resting face of an unselected entry: nothing, the sidebar shows through. */
+        fun paintRest(g: Graphics2D, x: Int, y: Int, w: Int, h: Int) {}
     }
 
     private val label = NavLabel().apply {
         iconTextGap = 10
-        border = EmptyBorder(0, 12, 0, 12)
-        font = font.deriveFont(Font.BOLD, font.size2D + 2f)
-        horizontalAlignment = SwingConstants.CENTER
+        border = EmptyBorder(0, 14, 0, 14)
+        horizontalAlignment = SwingConstants.LEADING
     }
 
     override fun getListCellRendererComponent(
@@ -52,7 +46,8 @@ class FilterListRenderer : ListCellRenderer<FilterItem> {
         label.apply {
             text = value.text
             selected = isSelected
-            foreground = if (isSelected) Blazma.onAccent else Blazma.text
+            font = list.font.deriveFont(if (isSelected) Font.BOLD else Font.PLAIN, list.font.size2D + 1f)
+            foreground = if (isSelected) Nakhla.text else Nakhla.muted
             icon = if (isSelected) value.selectedIcon else value.icon
             componentOrientation = list.componentOrientation
         }
@@ -64,13 +59,13 @@ class FilterListRenderer : ListCellRenderer<FilterItem> {
 
         override fun paintComponent(g: Graphics) {
             if (selected) {
-                Blazma.paintButton(g, 0, GAP, width, height - GAP * 2, selected = true)
-            } else {
                 val g2 = g.create() as Graphics2D
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON)
-                g2.color = Blazma.outline
-                g2.stroke = BasicStroke(1.2f)
-                g2.drawRoundRect(0, GAP, width - 1, height - GAP * 2 - 1, Blazma.BUTTON_ARC, Blazma.BUTTON_ARC)
+                g2.color = Nakhla.raised
+                g2.fillRoundRect(0, GAP, width, height - GAP * 2, Nakhla.BUTTON_ARC, Nakhla.BUTTON_ARC)
+                g2.color = Nakhla.accent
+                val ltr = componentOrientation.isLeftToRight
+                g2.fillRect(if (ltr) 0 else width - 3, GAP, 3, height - GAP * 2)
                 g2.dispose()
             }
             super.paintComponent(g)

@@ -37,11 +37,7 @@ import javax.swing.border.EmptyBorder
  * wherever the choice is short enough to show all at once.
  */
 
-internal fun settingsAccentColor(): Color =
-    UIManager.getColor("Component.accentColor")
-        ?: UIManager.getColor("Component.focusColor")
-        ?: UIManager.getColor("Label.foreground")
-        ?: Color(0x4F, 0x9E, 0xEE)
+internal fun settingsAccentColor(): Color = xdm.app.ui.Nakhla.accentText
 
 internal fun settingsMutedColor(): Color =
     UIManager.getColor("Label.disabledForeground")
@@ -49,10 +45,10 @@ internal fun settingsMutedColor(): Color =
 
 /** Fill of a raised surface (card, tile) against the panel background. */
 internal fun settingsSurface(hovered: Boolean = false): Color =
-    if (hovered) xdm.app.ui.Blazma.panelHover else xdm.app.ui.Blazma.panel
+    if (hovered) xdm.app.ui.Nakhla.panelHover else xdm.app.ui.Nakhla.panel
 
 /** Border/hairline color against the panel background. */
-internal fun settingsStroke(): Color = xdm.app.ui.Blazma.border
+internal fun settingsStroke(): Color = xdm.app.ui.Nakhla.border
 
 /** The large bold heading shown at the top of a settings panel. */
 internal fun settingsTitle(text: String): JLabel = JLabel(text).apply {
@@ -64,9 +60,8 @@ internal fun settingsTitle(text: String): JLabel = JLabel(text).apply {
 /** The small muted caption that sits *outside* and above a card. */
 internal fun settingsSectionLabel(text: String): JLabel = JLabel(text.uppercase()).apply {
     alignmentX = Component.LEFT_ALIGNMENT
-    // Orange section headings, like Blazma Boost's.
     font = font.deriveFont(Font.BOLD, 12.5f)
-    foreground = xdm.app.ui.Blazma.accentText
+    foreground = xdm.app.ui.Nakhla.muted
     border = EmptyBorder(0, 4, 8, 0)
 }
 
@@ -229,7 +224,7 @@ internal class EllipsisLabel(text: String = "", muted: Boolean = false, scale: F
 
 /** Rounds a field's corners. Applied to every input in the settings tree. */
 internal fun <T : JComponent> rounded(comp: T): T = comp.apply {
-    putClientProperty(FlatClientProperties.STYLE, "arc: 12")
+    putClientProperty(FlatClientProperties.STYLE, "arc: ${xdm.app.ui.Nakhla.BUTTON_ARC}")
 }
 
 /**
@@ -287,9 +282,9 @@ internal class SettingsCard : JPanel() {
         val g2 = g.create() as Graphics2D
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON)
         g2.color = settingsSurface()
-        g2.fillRoundRect(0, 0, width - 1, height - 1, 18, 18)
+        g2.fillRoundRect(0, 0, width - 1, height - 1, xdm.app.ui.Nakhla.RADIUS, xdm.app.ui.Nakhla.RADIUS)
         g2.color = settingsStroke()
-        g2.drawRoundRect(0, 0, width - 1, height - 1, 18, 18)
+        g2.drawRoundRect(0, 0, width - 1, height - 1, xdm.app.ui.Nakhla.RADIUS, xdm.app.ui.Nakhla.RADIUS)
         g2.dispose()
         super.paintComponent(g)
     }
@@ -430,14 +425,14 @@ internal class SettingsOptionGroup<T>(private val options: List<SettingsOption<T
             } else {
                 settingsSurface(model.isRollover)
             }
-            g2.fillRoundRect(0, 0, width - 1, height - 1, 14, 14)
+            g2.fillRoundRect(0, 0, width - 1, height - 1, xdm.app.ui.Nakhla.BUTTON_ARC, xdm.app.ui.Nakhla.BUTTON_ARC)
             g2.color = when {
                 isSelected -> accent
                 model.isRollover || isFocusOwner -> settingsStroke()
                 else -> settingsSurface()
             }
-            g2.drawRoundRect(0, 0, width - 1, height - 1, 14, 14)
-            if (isSelected) g2.drawRoundRect(1, 1, width - 3, height - 3, 13, 13)
+            g2.drawRoundRect(0, 0, width - 1, height - 1, xdm.app.ui.Nakhla.BUTTON_ARC, xdm.app.ui.Nakhla.BUTTON_ARC)
+            if (isSelected) g2.drawRoundRect(1, 1, width - 3, height - 3, xdm.app.ui.Nakhla.BUTTON_ARC, xdm.app.ui.Nakhla.BUTTON_ARC)
             g2.dispose()
             super.paintComponent(g)
         }

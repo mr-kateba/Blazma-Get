@@ -4,7 +4,7 @@ import xdm.app.UiLocale
 import com.formdev.flatlaf.FlatClientProperties
 import xdm.app.APP_HOME_PAGE
 import xdm.app.AppContext
-import xdm.app.ui.Blazma
+import xdm.app.ui.Nakhla
 import xdm.app.I8N.text
 import xdm.app.ui.screens.AboutDialog
 import xdm.app.ui.screens.SettingsWindow
@@ -34,7 +34,7 @@ class AppToolBar(
     private val sortCallback: (SortKey, Boolean) -> Unit,
     /** Invoked after the settings window saves, so the sidebar can reload its categories. */
     private val settingsSavedCallback: () -> Unit = {},
-    /** Flips between the dark and light theme (the moon button, as in Blazma Boost). */
+    /** Flips between the dark and light theme (the moon button). */
     private val themeCallback: () -> Unit = {}
 ) {
     private val btnNew: JButton
@@ -70,26 +70,26 @@ class AppToolBar(
     init {
         this.contextMenu = createContextMenu()
         this.sortMenu = createSortMenu()
-        // The main action, filled orange like Blazma Boost's selected button.
-        this.btnNew = PrimaryButton(text("TOOL_DOWNLOAD"), createIcon(RemixIcon.ADD_LARGE_FILL, 16, Blazma.onAccent)).apply {
+        // The main action: the one yellow button.
+        this.btnNew = PrimaryButton(text("TOOL_DOWNLOAD"), createIcon(RemixIcon.ADD_LARGE_FILL, 16, Nakhla.onAccent)).apply {
             name = "TOOL_DOWNLOAD"
             addActionListener(buttonCallback)
         }
         this.btnNewGap = Box.createRigidArea(Dimension(5, 0))
 
-        this.btnClear = createToolButton(RemixIcon.DELETE_BIN_LINE, buttonCallback, "TOOL_CLEAR", Blazma.text)
+        this.btnClear = createToolButton(RemixIcon.DELETE_BIN_LINE, buttonCallback, "TOOL_CLEAR", Nakhla.text)
         this.btnClearGap = Box.createRigidArea(Dimension(5, 0))
 
-        this.btnDelete = createToolButton(RemixIcon.DELETE_BIN_LINE, buttonCallback, "TOOL_DELETE", Blazma.text)
+        this.btnDelete = createToolButton(RemixIcon.DELETE_BIN_LINE, buttonCallback, "TOOL_DELETE", Nakhla.text)
         this.btnDeleteGap = Box.createRigidArea(Dimension(5, 0))
 
-        this.btnSort = createToolButton(RemixIcon.SORT_DESC, buttonCallback, "TOOL_SORT", Blazma.text) // "Stop all");
+        this.btnSort = createToolButton(RemixIcon.SORT_DESC, buttonCallback, "TOOL_SORT", Nakhla.text) // "Stop all");
         this.btnSort.addActionListener {
             showMenu(btnSort, sortMenu)
         }
         this.btnSortGap = Box.createRigidArea(Dimension(5, 0))
 
-        this.btnSettings = createToolButton(RemixIcon.SETTINGS_4_LINE, buttonCallback, "TOOL_SETTINGS", Blazma.text) // "Settings");
+        this.btnSettings = createToolButton(RemixIcon.SETTINGS_4_LINE, buttonCallback, "TOOL_SETTINGS", Nakhla.text) // "Settings");
         this.btnSettingsGap = Box.createRigidArea(Dimension(5, 0))
         this.btnSettings.addActionListener { showSettings() }
 
@@ -104,9 +104,9 @@ class AppToolBar(
         }
         refreshSpeedButton()
 
-        this.btnMenu = createToolButton(RemixIcon.MENU_LINE, Blazma.text)
+        this.btnMenu = createToolButton(RemixIcon.MENU_LINE, Nakhla.text)
         this.btnTheme = createToolButton(
-            if (com.formdev.flatlaf.FlatLaf.isLafDark()) RemixIcon.MOON_FILL else RemixIcon.SUN_FILL, Blazma.text
+            if (com.formdev.flatlaf.FlatLaf.isLafDark()) RemixIcon.MOON_FILL else RemixIcon.SUN_FILL, Nakhla.text
         ).apply {
             toolTipText = text("TOOL_THEME")
             addActionListener { themeCallback() }
@@ -135,19 +135,19 @@ class AppToolBar(
             }
         }
 
-        // Outlined like Blazma Boost's search bar, with the orange magnifier.
+        // Flat search field with a 1 px line.
         val txtSearch = JTextField(12).apply {
             addActionListener {
                 searchCallback(this.text)
             }
             putClientProperty(
                 FlatClientProperties.STYLE,
-                "arc: ${Blazma.BUTTON_ARC}; borderColor: ${hex(Blazma.outline)}; focusedBorderColor: ${hex(Blazma.accent)}; " +
-                    "background: ${hex(Blazma.panel)}"
+                "arc: ${Nakhla.BUTTON_ARC}; borderColor: ${hex(Nakhla.outline)}; focusedBorderColor: ${hex(Nakhla.accent)}; " +
+                    "background: ${hex(Nakhla.panel)}"
             )
             putClientProperty("JTextField.placeholderText", text("TOOL_SEARCH"))
             putClientProperty(
-                "JTextField.leadingIcon", createIcon(RemixIcon.SEARCH_LINE, 16, Blazma.accentText)
+                "JTextField.leadingIcon", createIcon(RemixIcon.SEARCH_LINE, 16, Nakhla.muted)
             )
         }
         val d = txtSearch.preferredSize
@@ -265,7 +265,7 @@ class AppToolBar(
         val on = config.speedLimiterEnabled && config.speedLimit > 0
         btnSpeed.isSelected = on
         btnSpeed.text = if (on) text("TOOL_SPEED_ON").format(UiLocale.ltr(formatKbps(config.speedLimit))) else text("TOOL_SPEED_OFF")
-        btnSpeed.icon = createIcon(RemixIcon.SPEED_LINE, 16, if (on) Blazma.accentText else Blazma.text)
+        btnSpeed.icon = createIcon(RemixIcon.SPEED_LINE, 16, if (on) Nakhla.accentText else Nakhla.text)
     }
 
     private fun formatKbps(kb: Int): String =

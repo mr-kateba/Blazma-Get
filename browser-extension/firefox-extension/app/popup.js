@@ -1,14 +1,14 @@
 "use strict";
-// The toolbar window: in Arabic when the browser is, in the Blazma design, and live while open.
+// The toolbar window: in Arabic when the browser is, in the Nakhla design, and live while open.
 
 const AR = ((chrome.i18n && chrome.i18n.getUILanguage()) || navigator.language || "").toLowerCase().startsWith("ar");
 
 const TEXT = AR ? {
     online: "متصل",
     offline: "غير متصل",
-    offlineTitle: "Blazma Get مو شغّال",
+    offlineTitle: "Nakhla Get مو شغّال",
     offlineHint: "شغّل البرنامج عشان الإضافة تقدر ترسل له التحميلات.",
-    launch: "افتح Blazma Get",
+    launch: "افتح Nakhla Get",
     thisVideo: "فيديو هذي الصفحة",
     downloadVideo: "حمّل هذا الفيديو",
     qualityHint: "تختار الجودة (مثل 1080p) أو صوت فقط في النافذة اللي بتطلع.",
@@ -22,15 +22,15 @@ const TEXT = AR ? {
     clear: "مسح القائمة",
     monitor: "التقاط التحميلات",
     openApp: "افتح البرنامج",
-    sent: "انفتحت نافذة التحميل في Blazma Get",
+    sent: "انفتحت نافذة التحميل في Nakhla Get",
     reloading: "جاري تحديث الصفحة...",
     cleared: "انمسحت القائمة",
 } : {
     online: "Connected",
     offline: "Not connected",
-    offlineTitle: "Blazma Get is not running",
+    offlineTitle: "Nakhla Get is not running",
     offlineHint: "Start the app so the extension can hand it your downloads.",
-    launch: "Open Blazma Get",
+    launch: "Open Nakhla Get",
     thisVideo: "Video on this page",
     downloadVideo: "Download this video",
     qualityHint: "Pick the quality (e.g. 1080p) or audio only in the window that opens.",
@@ -44,7 +44,7 @@ const TEXT = AR ? {
     clear: "Clear list",
     monitor: "Catch downloads",
     openApp: "Open app",
-    sent: "The download window opened in Blazma Get",
+    sent: "The download window opened in Nakhla Get",
     reloading: "Reloading the page...",
     cleared: "List cleared",
 };

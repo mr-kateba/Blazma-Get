@@ -169,7 +169,7 @@ class SettingsWindow(parent: Window) : JDialog(parent) {
         }
 
         override fun paintComponent(g: Graphics) {
-            g.color = xdm.app.ui.Blazma.background
+            g.color = xdm.app.ui.Nakhla.background
             g.fillRect(0, 0, width, height)
             g.color = settingsStroke()
             g.fillRect(if (componentOrientation.isLeftToRight) width - 1 else 0, 0, 1, height)
@@ -191,7 +191,7 @@ class SettingsWindow(parent: Window) : JDialog(parent) {
         }
     }
 
-    /** A nav entry: glyph and label on a key, the selected one solid orange. */
+    /** A nav entry: glyph and label in a plain list, the selected one raised with a yellow edge. */
     private class NavRenderer : DefaultListCellRenderer() {
         private var selected = false
 
@@ -204,8 +204,9 @@ class SettingsWindow(parent: Window) : JDialog(parent) {
             border = EmptyBorder(0, 12, 0, 12)
             iconTextGap = 11
             font = font.deriveFont(Font.BOLD, 13.5f)
-            horizontalAlignment = CENTER
-            val tint = if (isSelected) xdm.app.ui.Blazma.onAccent else xdm.app.ui.Blazma.text
+            font = font.deriveFont(if (isSelected) Font.BOLD else Font.PLAIN, 13.5f)
+            horizontalAlignment = LEADING
+            val tint = if (isSelected) xdm.app.ui.Nakhla.text else xdm.app.ui.Nakhla.muted
             if (value is Page) {
                 icon = createIcon(value.icon, 17, tint)
                 text = xdm.app.I8N.text(value.key)
@@ -214,9 +215,14 @@ class SettingsWindow(parent: Window) : JDialog(parent) {
             return this
         }
 
-        /** A Blazma Boost key, like the main window's sidebar. */
+        /** Like the main window's sidebar. */
         override fun paintComponent(g: Graphics) {
-            xdm.app.ui.Blazma.paintButton(g, 0, 3, width, height - 6, selected)
+            if (selected) {
+                g.color = xdm.app.ui.Nakhla.raised
+                g.fillRect(0, 1, width, height - 2)
+                g.color = xdm.app.ui.Nakhla.accent
+                g.fillRect(if (componentOrientation.isLeftToRight) 0 else width - 3, 1, 3, height - 2)
+            }
             super.paintComponent(g)
         }
     }

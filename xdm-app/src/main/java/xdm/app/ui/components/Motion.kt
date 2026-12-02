@@ -100,7 +100,7 @@ open class HoverPillList<T>(model: ListModel<T>, private val pillColor: () -> Co
             g2.color = Color(c.red, c.green, c.blue, (c.alpha * alpha).toInt().coerceIn(0, 255))
             val x = insets.left
             val w = width - insets.left - insets.right
-            g2.fillRoundRect(x, pillY.toInt() + pillInset, w, pillHeight.toInt() - pillInset * 2, 12, 12)
+            g2.fillRoundRect(x, pillY.toInt() + pillInset, w, pillHeight.toInt() - pillInset * 2, 4, 4)
             g2.dispose()
         }
         super.paintComponent(g)

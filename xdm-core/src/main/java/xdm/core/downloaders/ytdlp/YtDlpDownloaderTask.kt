@@ -308,12 +308,12 @@ class YtDlpDownloaderTask(
     }
 
     companion object {
-        private const val PROGRESS = "BLAZMA-PROGRESS "
+        private const val PROGRESS = "NAKHLA-PROGRESS "
 
         /** yt-dlp's page lookup (`-J` output) in the task's temp folder. */
         const val INFO_JSON = "info.info.json"
         private const val INFO_MAX_AGE_MS = 4L * 60 * 60 * 1000
-        private const val FILE = "BLAZMA-FILE "
+        private const val FILE = "NAKHLA-FILE "
 
         /** Maps yt-dlp's last output lines to the closest download error. */
         internal fun classifyError(lines: Collection<String>): DownloadError {

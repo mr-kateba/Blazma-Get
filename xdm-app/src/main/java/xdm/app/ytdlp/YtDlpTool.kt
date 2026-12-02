@@ -246,7 +246,7 @@ object YtDlpTool {
         conn.connectTimeout = 30_000
         conn.readTimeout = 60_000
         conn.instanceFollowRedirects = true
-        conn.setRequestProperty("User-Agent", "Blazma-Get")
+        conn.setRequestProperty("User-Agent", "Nakhla-Get")
         if (conn.responseCode !in 200..299) throw IOException("HTTP ${conn.responseCode} for $url")
         return conn
     }

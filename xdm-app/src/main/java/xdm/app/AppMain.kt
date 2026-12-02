@@ -1,6 +1,7 @@
 package xdm.app
 
 import com.formdev.flatlaf.FlatLaf
+import xdm.app.ui.Nakhla
 import com.formdev.flatlaf.themes.FlatMacDarkLaf
 import com.formdev.flatlaf.themes.FlatMacLightLaf
 import org.conscrypt.Conscrypt
@@ -99,52 +100,87 @@ object AppMain {
     @JvmStatic
     fun setupTheme(theme: String, lang: String = "en") {
         val dark = theme.lowercase() != "light"
-        // Blazma design tokens (see ui/Blazma.kt): the same background, panels, text and orange
-        // as Blazma Boost, blazma.nt and blazma.online, with rounded controls.
+        // Nakhla design tokens (see ui/Nakhla.kt): ink and yellow, flat 2 px controls, 4 px panels,
+        // rows separated by 1 px lines. Yellow is only a fill (default button, check boxes, progress)
+        // and text on it is always ink.
         val shared = mapOf(
-            "Component.arc" to "10",
-            "Button.arc" to "12",
+            "Component.arc" to "4",
+            "Button.arc" to "4",
+            "CheckBox.arc" to "4",
             "Button.borderWidth" to "1",
-            "TextComponent.arc" to "10",
-            "ProgressBar.arc" to "999",
-            "ScrollBar.thumbArc" to "999",
+            "Component.focusWidth" to "0",
+            "Component.innerFocusWidth" to "0",
+            "TextComponent.arc" to "4",
+            "ProgressBar.arc" to "4",
+            "ScrollBar.thumbArc" to "4",
             "ScrollBar.thumbInsets" to "2,2,2,2",
             "ScrollBar.width" to "10",
-            "PopupMenu.borderCornerRadius" to "10",
-            "Popup.borderCornerRadius" to "10",
-            // Plain arrow buttons like the spinners, instead of the macOS orange block.
+            "PopupMenu.borderCornerRadius" to "4",
+            "Popup.borderCornerRadius" to "4",
+            "@accentColor" to "#F5C518",
+            "Button.default.foreground" to "#0B0B0C",
+            "Button.default.background" to "#F5C518",
+            "Button.default.hoverBackground" to "#FFD43B",
+            "Button.default.pressedBackground" to "#FFD43B",
+            "Button.default.borderColor" to "#F5C518",
+            "Button.default.hoverBorderColor" to "#FFD43B",
+            "CheckBox.icon.checkmarkColor" to "#0B0B0C",
+            "CheckBox.icon.selectedBackground" to "#F5C518",
+            "CheckBox.icon.selectedBorderColor" to "#F5C518",
+            "RadioButton.icon.centerDiameter" to "6",
+            "ProgressBar.foreground" to "#F5C518",
+            "ProgressBar.selectionForeground" to "#0B0B0C",
+            // Plain arrow buttons like the spinners, instead of the macOS accent block.
             "ComboBox.background" to "@componentBackground",
             "ComboBox.buttonBackground" to "@buttonBackground",
             "ComboBox.buttonArrowColor" to "@foreground",
         )
         FlatLaf.setGlobalExtraDefaults(
             shared + if (dark) mapOf(
-                "@accentColor" to "#FF6D00",
-                "@background" to "#121216",
-                "@foreground" to "#F2F2F5",
-                "@componentBackground" to "#1C1C22",
-                "@buttonBackground" to "#1C1C22",
-                "@disabledForeground" to "#A0A0AB",
-                "Component.borderColor" to "#2A2A33",
-                // Blazma Boost's buttons: a light outline around a dark key.
-                "Button.borderColor" to "#C8C8CE",
-                "Button.hoverBorderColor" to "#F2F2F5",
-                "Button.hoverBackground" to "#2E2E38",
-                "Button.pressedBackground" to "#3A3A45",
-                "Separator.foreground" to "#2A2A33",
-                "Table.background" to "#121216",
-                "List.background" to "#121216",
-                "ScrollPane.background" to "#121216",
+                "@background" to "#0B0B0C",
+                "@foreground" to "#F3F3F0",
+                "@componentBackground" to "#141416",
+                "@buttonBackground" to "#1C1C1F",
+                "@disabledForeground" to "#6E6E69",
+                "@selectionBackground" to "#232327",
+                "@selectionForeground" to "#F3F3F0",
+                "@selectionInactiveBackground" to "#1C1C1F",
+                "@selectionInactiveForeground" to "#F3F3F0",
+                "Component.borderColor" to "#2B2B2F",
+                "Component.focusedBorderColor" to "#6E6E69",
+                "Button.borderColor" to "#3A3A40",
+                "Button.hoverBorderColor" to "#3A3A40",
+                "Button.hoverBackground" to "#232327",
+                "Button.pressedBackground" to "#2B2B2F",
+                "Separator.foreground" to "#2B2B2F",
+                "Table.background" to "#0B0B0C",
+                "Table.gridColor" to "#2B2B2F",
+                "List.background" to "#0B0B0C",
+                "ScrollPane.background" to "#0B0B0C",
+                "PopupMenu.background" to "#1C1C1F",
+                "ToolTip.background" to "#1C1C1F",
             ) else mapOf(
-                "@accentColor" to "#E65100",
-                "@background" to "#F7F7F7",
-                "@foreground" to "#232629",
-                "Button.borderColor" to "#5A5D62",
-                "Button.hoverBackground" to "#FFE0C2",
-                "Table.background" to "#F7F7F7",
-                "List.background" to "#F7F7F7",
+                "@background" to "#F3F3F0",
+                "@foreground" to "#0B0B0C",
+                "@componentBackground" to "#FFFFFF",
+                "@buttonBackground" to "#FFFFFF",
+                "@disabledForeground" to "#8A8A84",
+                "@selectionBackground" to "#EAEAE5",
+                "@selectionForeground" to "#0B0B0C",
+                "@selectionInactiveBackground" to "#EAEAE5",
+                "@selectionInactiveForeground" to "#0B0B0C",
+                "Component.borderColor" to "#DEDED8",
+                "Component.focusedBorderColor" to "#55554F",
+                "Button.borderColor" to "#C9C9C2",
+                "Button.hoverBorderColor" to "#C9C9C2",
+                "Button.hoverBackground" to "#EAEAE5",
+                "Separator.foreground" to "#DEDED8",
+                "Table.background" to "#F3F3F0",
+                "Table.gridColor" to "#DEDED8",
+                "List.background" to "#F3F3F0",
             )
         )
+        Nakhla.registerFonts()
         UiLocale.registerFont(lang)?.let { FlatLaf.setPreferredFontFamily(it) }
         if (dark) FlatMacDarkLaf.setup() else FlatMacLightLaf.setup()
         UIManager.put("TableHeader.cellMargins", Insets(0, 10, 0, 0))

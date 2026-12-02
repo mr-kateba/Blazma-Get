@@ -5,27 +5,28 @@ This file describes how the code in this repository is organised.
 Upstream copyright and license notices (XDM by Subhra Das Gupta, GPL-2.0, and the bundled
 third-party licenses) stay exactly as they are.
 
-## Blazma Get
+## Nakhla Get
 
-This repository is **Blazma Get**, a fork of XDM's Kotlin `dev` branch (GPL-2.0) with an Arabic,
-right-to-left UI and Blazma branding. Package names stay `xdm.*` so upstream changes merge cleanly
+This repository is **Nakhla Get**, a fork of XDM's Kotlin `dev` branch (GPL-2.0) with an Arabic,
+right-to-left UI and the Nakhla look. Package names stay `xdm.*` so upstream changes merge cleanly
 (`git remote add upstream https://github.com/subhra74/xdm.git`, branch `dev`). Additions:
 
 - `UiLocale.kt`: first-run language, global RTL orientation (`mirror`, `keepLtr`), Latin digits,
   bundled IBM Plex Sans Arabic font, `ltr()` for Latin runs (sizes, speeds) inside Arabic text.
   New layouts must use relative constraints (LINE_START/END, LEADING/TRAILING, PAGE/LINE_AXIS).
 - `AutoResume.kt`: resumes downloads that failed with `NetworkError` once the server is reachable.
-- Blazma design system: colors in `ui/Blazma.kt` (use these tokens, not hard-coded colors), FlatLaf
-  defaults in `AppMain.setupTheme`, widgets in `ui/components/BlazmaWidgets.kt` (`PrimaryButton`,
-  `KeyButton`/`KeyToggle` = Blazma Boost's outlined keys via `Blazma.paintButton`, `SegmentedTabs`,
+- Nakhla design system (ink and yellow, flat 2 px controls / 4 px panels): colors in `ui/Nakhla.kt`
+  (use these tokens, not hard-coded colors), FlatLaf defaults in `AppMain.setupTheme`, bundled
+  Readex Pro headings (`Nakhla.registerFonts`), widgets in `ui/components/NakhlaWidgets.kt` (`PrimaryButton`,
+  `KeyButton`/`KeyToggle` via `Nakhla.paintButton`, `SegmentedTabs`,
   `StatusBar`) and animations in `ui/components/Motion.kt`. The theme switches live
-  (`AppWindow.applyTheme` rebuilds the window content), so read colors from `Blazma` at paint or
+  (`AppWindow.applyTheme` rebuilds the window content), so read colors from `Nakhla` at paint or
   build time and never cache them in statics.
 - Engine fixes over upstream: chunk start under the context write lock (no duplicate chunk
   threads on resume), a missing temp file restarts the download (`recoverMissingTempFile`), and a
   disk error fails the download once instead of looping.
 - yt-dlp for YouTube and other video sites: `DownloadType.YtDlp` / `YtDlpDownloadTaskInfo` (persisted in
-  `TaskInfoDB`), `YtDlpDownloaderTask` (xdm-core: runs yt-dlp per format, parses the `BLAZMA-PROGRESS`
+  `TaskInfoDB`), `YtDlpDownloaderTask` (xdm-core: runs yt-dlp per format, parses the `NAKHLA-PROGRESS`
   template, merges video+audio with `TransmuxingMuxer`, so no ffmpeg), and in xdm-app `ytdlp/`
   (`YtDlpTool` downloads/verifies/updates the binary in `<config>/tools`, `YtDlpFormats` builds the
   quality list, `YtDlpSites` = video page patterns, mirrored as `VIDEO_PAGES` in the extension) and
@@ -48,9 +49,14 @@ right-to-left UI and Blazma branding. Package names stay `xdm.*` so upstream cha
   survive lives in `chrome.storage` ("Catch downloads" switch), a download that wakes the worker
   waits for the app's first reply (`Connector.whenKnown`), and the context menu is recreated with
   `contextMenus.removeAll` instead of duplicated.
+- Updates: `update/UpdateChecker` reads the latest GitHub release and picks `NakhlaGet-Setup-<v>.exe`
+  with its GitHub `sha256:` digest; `update/UpdateInstaller` downloads it, verifies size and SHA-256
+  and, after the user confirms in `UpdatePanel`, runs it with `/VERYSILENT ... /RELAUNCH=1`. Portable
+  copies (no `unins000.exe`) and releases without a digest only open the release page.
 - Quick speed-limit toggle in `AppToolBar`; Arabic strings in `resources/lang/ar.txt`.
-- Packaging: `packaging/windows/BlazmaGet.iss` (Inno Setup) and `.github/workflows/build.yml`.
-  The installers ship a jlink runtime with only the modules in `packaging/build-bundle.{sh,ps1}`
+- Packaging: `packaging/windows/NakhlaGet.iss` (Inno Setup; AppId and install folder `BlazmaGet`
+  unchanged so upgrades replace Blazma Get in place; data stays in `~/.blazma-get`) and `.github/workflows/build.yml`.
+  The installers ship a jlink runtime with only the modules in `packaging/build-bundle.ps1`
   (no `jdk.zipfs`, `java.sql`, ...): code that works with a full JDK can fail there, e.g. read jar
   resources with `JarFile`, never `FileSystems.newFileSystem`.
 

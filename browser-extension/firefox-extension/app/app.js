@@ -1,7 +1,7 @@
 "use strict";
 
 /**
- * Video pages Blazma Get downloads with yt-dlp (quality picker), kept in sync with YtDlpSites.kt.
+ * Video pages Nakhla Get downloads with yt-dlp (quality picker), kept in sync with YtDlpSites.kt.
  */
 const VIDEO_PAGES = [
     /^https?:\/\/(www\.|m\.|music\.)?youtube\.com\/(watch\?.*v=|shorts\/|live\/|embed\/|playlist\?.*list=)/i,
@@ -228,7 +228,7 @@ class App {
             this.connector.postQuiet("/show", {});
         }
         else if (request.type === "launch") {
-            chrome.tabs.create({ url: "blazma-get://open" });
+            chrome.tabs.create({ url: "nakhla-get://open" });
         }
         else if (request.type === "cmd") {
             this.userDisabled = request.enabled === false;
@@ -290,9 +290,9 @@ class App {
     menuTitle(kind) {
         const arabic = (chrome.i18n.getUILanguage() || "").toLowerCase().startsWith("ar");
         if (kind === "image") {
-            return arabic ? "تحميل الصورة بـ Blazma Get" : "Download image with Blazma Get";
+            return arabic ? "تحميل الصورة بـ Nakhla Get" : "Download image with Nakhla Get";
         }
-        return arabic ? "تحميل بـ Blazma Get" : "Download with Blazma Get";
+        return arabic ? "تحميل بـ Nakhla Get" : "Download with Nakhla Get";
     }
 
     attachContextMenu() {

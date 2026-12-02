@@ -3,7 +3,7 @@ package xdm.app.ui.screens
 import xdm.app.AppContext
 import xdm.app.I8N.text
 import xdm.app.UiLocale
-import xdm.app.ui.Blazma
+import xdm.app.ui.Nakhla
 import xdm.app.utils.RemixIcon
 import xdm.app.utils.chooseFile
 import xdm.app.utils.createIcon
@@ -143,12 +143,12 @@ class YtDlpWindow(private val pageUrl: String, pageTitle: String?) : JDialog() {
     private fun header(): JPanel = JPanel(BorderLayout(14, 0)).apply {
         isOpaque = false
         thumb.preferredSize = Dimension(128, 72)
-        thumb.icon = createIcon(RemixIcon.PLAY_CIRCLE_LINE, 36, Blazma.accentText)
+        thumb.icon = createIcon(RemixIcon.PLAY_CIRCLE_LINE, 36, Nakhla.accentText)
         thumb.horizontalAlignment = JLabel.CENTER
-        thumb.border = BorderFactory.createLineBorder(Blazma.border)
+        thumb.border = BorderFactory.createLineBorder(Nakhla.border)
         add(thumb, BorderLayout.LINE_START)
         titleLabel.font = titleLabel.font.deriveFont(Font.BOLD, titleLabel.font.size2D + 2f)
-        metaLabel.foreground = Blazma.muted
+        metaLabel.foreground = Nakhla.muted
         add(JPanel().apply {
             isOpaque = false
             layout = BoxLayout(this, BoxLayout.PAGE_AXIS)
@@ -175,11 +175,11 @@ class YtDlpWindow(private val pageUrl: String, pageTitle: String?) : JDialog() {
             layout = BoxLayout(this, BoxLayout.PAGE_AXIS)
             add(JLabel(text("YT_ERROR")).apply {
                 font = font.deriveFont(Font.BOLD)
-                foreground = Blazma.danger
+                foreground = Nakhla.danger
                 alignmentX = Component.LEFT_ALIGNMENT
             })
             add(Box.createVerticalStrut(6))
-            add(errorText.apply { foreground = Blazma.muted; alignmentX = Component.LEFT_ALIGNMENT })
+            add(errorText.apply { foreground = Nakhla.muted; alignmentX = Component.LEFT_ALIGNMENT })
             add(Box.createVerticalStrut(12))
             add(retry.apply { alignmentX = Component.LEFT_ALIGNMENT })
         }, BorderLayout.NORTH)
@@ -192,14 +192,14 @@ class YtDlpWindow(private val pageUrl: String, pageTitle: String?) : JDialog() {
             add(jsBanner(), BorderLayout.NORTH)
             add(JLabel(text("YT_QUALITY")).apply {
                 font = font.deriveFont(Font.BOLD)
-                foreground = Blazma.accentText
+                foreground = Nakhla.accentText
             }, BorderLayout.SOUTH)
         }, BorderLayout.NORTH)
         list.selectionMode = ListSelectionModel.SINGLE_SELECTION
         list.cellRenderer = OptionRenderer()
         list.fixedCellHeight = 60
         list.addListSelectionListener { if (!it.valueIsAdjusting) updateName() }
-        add(JScrollPane(list).apply { border = BorderFactory.createLineBorder(Blazma.border) }, BorderLayout.CENTER)
+        add(JScrollPane(list).apply { border = BorderFactory.createLineBorder(Nakhla.border) }, BorderLayout.CENTER)
         add(row(text("ND_FILE"), txtName), BorderLayout.SOUTH)
     }
 
@@ -210,9 +210,9 @@ class YtDlpWindow(private val pageUrl: String, pageTitle: String?) : JDialog() {
     private fun jsBanner(): JPanel = jsBanner.apply {
         isVisible = false
         isOpaque = true
-        background = Blazma.accentTint(28)
+        background = Nakhla.accentTint(28)
         border = BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(Blazma.accent),
+            BorderFactory.createLineBorder(Nakhla.accent),
             EmptyBorder(8, 12, 8, 12)
         )
         jsText.text = html(text("YT_JS_MISSING"), 280)
@@ -243,7 +243,7 @@ class YtDlpWindow(private val pageUrl: String, pageTitle: String?) : JDialog() {
             add(selectAll.apply {
                 isOpaque = false
                 font = font.deriveFont(Font.BOLD)
-                foreground = Blazma.accentText
+                foreground = Nakhla.accentText
                 addActionListener {
                     for (i in 0 until entries.size) entries[i].checked = isSelected
                     entryList.repaint()
@@ -265,7 +265,7 @@ class YtDlpWindow(private val pageUrl: String, pageTitle: String?) : JDialog() {
                 if (e.keyCode == KeyEvent.VK_SPACE && entryList.selectedIndex >= 0) toggleEntry(entryList.selectedIndex)
             }
         })
-        add(JScrollPane(entryList).apply { border = BorderFactory.createLineBorder(Blazma.border) }, BorderLayout.CENTER)
+        add(JScrollPane(entryList).apply { border = BorderFactory.createLineBorder(Nakhla.border) }, BorderLayout.CENTER)
     }
 
     private fun toggleEntry(i: Int) {
@@ -286,7 +286,7 @@ class YtDlpWindow(private val pageUrl: String, pageTitle: String?) : JDialog() {
     private fun buildSaveInRow() {
         populateSaveInFolders(modelSaveIn, cmbSaveIn)
         persistFolderChoiceOnChange(cmbSaveIn)
-        val browse = JButton(createIcon(RemixIcon.FOLDER_FILL, 16, Blazma.muted)).apply {
+        val browse = JButton(createIcon(RemixIcon.FOLDER_FILL, 16, Nakhla.muted)).apply {
             addActionListener {
                 chooseFile(this@YtDlpWindow, true, File(selectedBaseFolder(cmbSaveIn)))?.let { dir ->
                     val idx = modelSaveIn.getIndexOf(dir.absolutePath).takeIf { it >= 0 }
@@ -577,12 +577,12 @@ class YtDlpWindow(private val pageUrl: String, pageTitle: String?) : JDialog() {
             list: JList<out EntryItem>, value: EntryItem, index: Int, isSelected: Boolean, cellHasFocus: Boolean,
         ): Component {
             if (componentOrientation != list.componentOrientation) applyComponentOrientation(list.componentOrientation)
-            background = if (isSelected) Blazma.accentTint(34) else list.background
+            background = if (isSelected) Nakhla.accentTint(34) else list.background
             check.isSelected = value.checked
             title.text = UiLocale.ltr(value.number.toString()) + "   " + value.entry.title
-            title.foreground = if (value.checked) Blazma.text else Blazma.muted
+            title.foreground = if (value.checked) Nakhla.text else Nakhla.muted
             length.text = value.entry.durationSeconds?.takeIf { it > 0 }?.let { UiLocale.ltr(FormatHelper.hms(it.toInt())) } ?: ""
-            length.foreground = Blazma.muted
+            length.foreground = Nakhla.muted
             return this
         }
     }
@@ -619,20 +619,20 @@ class YtDlpWindow(private val pageUrl: String, pageTitle: String?) : JDialog() {
             }
             sub.text = (if (value.audioOnly) "" else text("YT_VIDEO_AUDIO") + "  ·  ") + value.ext.uppercase()
             size.text = value.size?.let { UiLocale.ltr(FormatHelper.formatSize(it.toDouble())) } ?: text("YT_SIZE_UNKNOWN")
-            main.foreground = if (isSelected) Blazma.accentText else Blazma.text
-            sub.foreground = Blazma.muted
-            size.foreground = Blazma.muted
+            main.foreground = if (isSelected) Nakhla.accentText else Nakhla.text
+            sub.foreground = Nakhla.muted
+            size.foreground = Nakhla.muted
             return this
         }
 
         override fun paintComponent(g: Graphics) {
             val g2 = g.create() as Graphics2D
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON)
-            g2.color = if (selected) Blazma.accentTint(34) else Blazma.panel
-            g2.fillRoundRect(4, 3, width - 8, height - 6, 12, 12)
+            g2.color = if (selected) Nakhla.accentTint(34) else Nakhla.panel
+            g2.fillRoundRect(4, 3, width - 8, height - 6, Nakhla.BUTTON_ARC, Nakhla.BUTTON_ARC)
             if (selected) {
-                g2.color = Blazma.accent
-                g2.drawRoundRect(4, 3, width - 9, height - 7, 12, 12)
+                g2.color = Nakhla.accent
+                g2.drawRoundRect(4, 3, width - 9, height - 7, Nakhla.BUTTON_ARC, Nakhla.BUTTON_ARC)
             }
             g2.dispose()
             super.paintComponent(g)

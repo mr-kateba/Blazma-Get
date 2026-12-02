@@ -44,7 +44,7 @@ class AboutDialog(owner: Window?) : JDialog(owner) {
             horizontalAlignment = SwingConstants.CENTER
         }
 
-        val copyright = JLabel("© 2013 - 2026 Subhra Das Gupta · © 2026 Blazma").apply {
+        val copyright = JLabel("© 2013 - 2026 Subhra Das Gupta · © 2026 Nakhla").apply {
             font = font.deriveFont(Font.PLAIN, 12f)
             foreground = UIManager.getColor("Label.disabledForeground")
             horizontalAlignment = SwingConstants.CENTER

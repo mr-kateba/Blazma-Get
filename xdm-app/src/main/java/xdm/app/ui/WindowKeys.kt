@@ -18,7 +18,7 @@ import java.awt.event.ActionEvent
  * without this confirmations would show English buttons in the Arabic UI.
  */
 object WindowKeys {
-    private const val CLOSE_ON_ESC = "blazma.closeOnEsc"
+    private const val CLOSE_ON_ESC = "nakhla.closeOnEsc"
 
     fun install() {
         UIManager.put("OptionPane.yesButtonText", I8N.text("MB_YES"))

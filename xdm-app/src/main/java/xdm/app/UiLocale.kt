@@ -118,7 +118,7 @@ object UiLocale {
      */
     fun ltr(s: String): String = if (isRtl) "\u202A$s\u202C" else s
 
-    private const val KEEP_LTR = "blazma.keepLtr"
+    private const val KEEP_LTR = "nakhla.keepLtr"
 
     /** Keeps [c] left-to-right in an RTL window: for paths and addresses, which read LTR. */
     fun <T : JComponent> keepLtr(c: T): T = c.apply {

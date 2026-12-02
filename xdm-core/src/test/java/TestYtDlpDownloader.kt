@@ -63,10 +63,10 @@ class TestYtDlpDownloader {
             file="${'$'}{out/\%(ext)s/${'$'}ext}"
             $body
             echo "[youtube] extracting"
-            echo "BLAZMA-PROGRESS downloading 500 1000 NA 1000.0 1"
+            echo "NAKHLA-PROGRESS downloading 500 1000 NA 1000.0 1"
             printf 'data-%s' "${'$'}fmt" > "${'$'}file"
-            echo "BLAZMA-PROGRESS finished 1000 1000 NA 1000.0 NA"
-            echo "BLAZMA-FILE ${'$'}file"
+            echo "NAKHLA-PROGRESS finished 1000 1000 NA 1000.0 NA"
+            echo "NAKHLA-FILE ${'$'}file"
             """.trimIndent()
         )
         script.setExecutable(true)

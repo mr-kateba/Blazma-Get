@@ -1,12 +1,12 @@
 {
-    "name": "Blazma Get Browser Helper",
+    "name": "Nakhla Get Browser Helper",
     "action": {
         "default_popup": "popup.html",
-        "default_title": "Blazma Get"
+        "default_title": "Nakhla Get"
     },
     "manifest_version": 3,
     "version": "3.6",
-    "description": "Download files and videos with Blazma Get.",
+    "description": "Download files and videos with Nakhla Get.",
     "host_permissions": [
         "*://*/*"
     ],

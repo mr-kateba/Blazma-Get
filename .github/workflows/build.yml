@@ -1,4 +1,4 @@
-# Builds Blazma Get on every push and pull request, and publishes a GitHub release with the
+# Builds Nakhla Get on every push and pull request, and publishes a GitHub release with the
 # Windows installer when a version tag (v1.2.3) is pushed, or when the workflow is run by hand
 # (Actions > Build > Run workflow) with a version number: the release then creates the tag.
 name: Build
@@ -44,16 +44,16 @@ jobs:
 
       - name: Package the browser extensions
         run: |
-          (cd browser-extension/chrome-extension && zip -qr ../../BlazmaGet-Chrome-Extension.zip .)
-          (cd browser-extension/firefox-extension && zip -qr ../../BlazmaGet-Firefox-Extension.zip .)
+          (cd browser-extension/chrome-extension && zip -qr ../../NakhlaGet-Chrome-Extension.zip .)
+          (cd browser-extension/firefox-extension && zip -qr ../../NakhlaGet-Firefox-Extension.zip .)
 
       - uses: actions/upload-artifact@v4
         with:
-          name: blazma-get-jar
+          name: nakhla-get-jar
           path: |
             xdm-app/target/xdm-app.jar
-            BlazmaGet-Chrome-Extension.zip
-            BlazmaGet-Firefox-Extension.zip
+            NakhlaGet-Chrome-Extension.zip
+            NakhlaGet-Firefox-Extension.zip
           if-no-files-found: error
 
   windows:
@@ -91,53 +91,23 @@ jobs:
         shell: pwsh
         run: |
           $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
-          & $iscc "/DAppVersion=$env:APP_VERSION" packaging\windows\BlazmaGet.iss
+          & $iscc "/DAppVersion=$env:APP_VERSION" packaging\windows\NakhlaGet.iss
           if ($LASTEXITCODE -ne 0) { throw 'Inno Setup failed' }
 
       - name: Portable zip
         shell: pwsh
-        run: Compress-Archive -Path build\dist\BlazmaGet -DestinationPath "build\installer\BlazmaGet-Portable-$env:APP_VERSION.zip"
+        run: Compress-Archive -Path build\dist\NakhlaGet -DestinationPath "build\installer\NakhlaGet-Portable-$env:APP_VERSION.zip"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: blazma-get-windows
+          name: nakhla-get-windows
           path: build/installer/*
-          if-no-files-found: error
-
-  linux:
-    name: Linux package
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "21"
-          cache: maven
-
-      - name: Set version
-        if: env.RELEASE_TAG != ''
-        run: |
-          version="${RELEASE_TAG#v}"
-          sed -i "s/\"currentVersion\": *\"[^\"]*\"/\"currentVersion\": \"$version\"/" xdm-app/src/main/resources/app-version.json
-
-      - name: Build .deb
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq fakeroot
-          bash packaging/build-bundle.sh -t deb
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: blazma-get-linux
-          path: build/dist/*.deb
           if-no-files-found: error
 
   release:
     name: GitHub release
     if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && inputs.release_version != '')
-    needs: [test, windows, linux]
+    needs: [test, windows]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -156,10 +126,9 @@ jobs:
           [ -f "$notes" ] || notes=""
           echo "NOTES_FILE=$notes" >> "$GITHUB_ENV"
 
-      # The jar artifact keeps its xdm-app/target/ path (it was uploaded with the extension zips).
-      - name: Name the jar
+      # Only the Windows files and the extension zips are published; the plain jar is a CI artifact.
+      - name: Drop the jar
         run: |
-          mv dist/xdm-app/target/xdm-app.jar "dist/BlazmaGet-${RELEASE_TAG#v}.jar"
           rm -rf dist/xdm-app
           ls -la dist
 
@@ -167,7 +136,7 @@ jobs:
         with:
           tag_name: ${{ env.RELEASE_TAG }}
           target_commitish: ${{ github.sha }}
-          name: Blazma Get ${{ env.RELEASE_TAG }}
+          name: Nakhla Get ${{ env.RELEASE_TAG }}
           generate_release_notes: true
           body_path: ${{ env.NOTES_FILE }}
           body: |
@@ -175,11 +144,9 @@ jobs:
 
             | | |
             |---|---|
-            | **ويندوز (مستحسن)** · Windows (recommended) | `BlazmaGet-Setup-*.exe` |
-            | ويندوز بدون تثبيت · Windows portable | `BlazmaGet-Portable-*.zip` |
-            | لينكس · Linux (Debian/Ubuntu) | `blazma-get_*.deb` |
-            | أي نظام فيه Java 11+ · Any OS with Java 11+ | `BlazmaGet-*.jar` |
-            | إضافة المتصفح · Browser extension | `BlazmaGet-Chrome-Extension.zip` |
+            | **ويندوز (مستحسن)** · Windows (recommended) | `NakhlaGet-Setup-*.exe` |
+            | ويندوز بدون تثبيت · Windows portable | `NakhlaGet-Portable-*.zip` |
+            | إضافة المتصفح · Browser extension | `NakhlaGet-Chrome-Extension.zip` |
 
             لو طلع لك "Windows protected your PC" اضغط **More info** ثم **Run anyway**.
             If Windows SmartScreen appears, click **More info** then **Run anyway**.

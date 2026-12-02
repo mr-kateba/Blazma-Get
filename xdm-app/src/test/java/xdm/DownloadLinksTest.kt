@@ -42,7 +42,7 @@ class DownloadLinksTest {
 
     @Test
     fun sha256MatchesKnownValue() {
-        val f = File.createTempFile("blazma", ".txt").apply { writeText("abc"); deleteOnExit() }
+        val f = File.createTempFile("nakhla", ".txt").apply { writeText("abc"); deleteOnExit() }
         assertEquals("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", FileChecksum.sha256(f))
     }
 }

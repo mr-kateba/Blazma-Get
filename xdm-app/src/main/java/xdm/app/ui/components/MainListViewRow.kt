@@ -1,7 +1,7 @@
 package xdm.app.ui.components
 
 import xdm.app.UiLocale
-import xdm.app.ui.Blazma
+import xdm.app.ui.Nakhla
 import com.formdev.flatlaf.FlatClientProperties
 import xdm.app.AppContext
 import xdm.app.DbRecord
@@ -65,7 +65,7 @@ class MainListViewRow(
 
     private val iconBadge: JPanel
     /** Icon for a file that matches no category, and for the neutral pre-render state. */
-    private val defaultIcon = createIcon(CategoryStyle.ALL_ICON, 18, Blazma.accentText)
+    private val defaultIcon = createIcon(CategoryStyle.ALL_ICON, 18, Nakhla.muted)
 
     /**
      * Category icons, cached per category. The key carries the glyph name so editing a
@@ -95,8 +95,8 @@ class MainListViewRow(
         val p3 = Badge()
         iconBadge = p3
 
-        icoUnchecked = createIcon(RemixIcon.CHECKBOX_BLANK_LINE, 18, Blazma.accentText)
-        icoChecked = createIcon(RemixIcon.CHECKBOX_LINE, 18, Blazma.accentText)
+        icoUnchecked = createIcon(RemixIcon.CHECKBOX_BLANK_LINE, 18, Nakhla.accentText)
+        icoChecked = createIcon(RemixIcon.CHECKBOX_LINE, 18, Nakhla.accentText)
         icon = JLabel(defaultIcon)
         icon.border = EmptyBorder(9, 9, 9, 9)
         // 14);
@@ -140,7 +140,6 @@ class MainListViewRow(
             })
 
         // icon.setOpaque(true);
-        // icon.setBackground(Color.ORANGE);
         p3.add(icon)
 
         p4.add(p3)
@@ -161,13 +160,13 @@ class MainListViewRow(
         })
         lblTitle.verticalAlignment = SwingConstants.BOTTOM
         lblTitle.font = lblTitle.font.deriveFont(Font.BOLD, lblTitle.font.size2D + 1f)
-        lblTitle.foreground = Blazma.text
+        lblTitle.foreground = Nakhla.text
         val fnt = lblTitle.font.deriveFont(Font.PLAIN, 12.0f)
         lblInfo = JLabel("Some long title name for testing")
         lblInfo.verticalAlignment = SwingConstants.TOP
         lblInfo.font = fnt
         lblInfo.font = fnt
-        lblInfo.foreground = Blazma.muted
+        lblInfo.foreground = Nakhla.muted
         content.add(lblTitle)
         content.add(lblInfo)
 
@@ -177,8 +176,8 @@ class MainListViewRow(
         prg = JProgressBar()
         // 7 px bar plus the 5 px gap under it (the border).
         prg.preferredSize = Dimension(170, 12)
-        prg.background = Blazma.border
-        prg.foreground = Blazma.accent
+        prg.background = Nakhla.border
+        prg.foreground = Nakhla.accent
         prg.alignmentY = Component.TOP_ALIGNMENT
         lblProgress = JLabel("Downloading 100 %")
         lblProgress.font = fnt.deriveFont(Font.BOLD)
@@ -332,7 +331,7 @@ class MainListViewRow(
             lblTitle.text = ent.fileName
             prg.isVisible = false
             lblProgress.text = "✓ " + text("STAT_FINISHED")
-            lblProgress.foreground = Blazma.success
+            lblProgress.foreground = Nakhla.success
         } else {
             lblInfo.text = getStatusText(ent)
             lblTitle.text = ent.fileName
@@ -383,9 +382,9 @@ class MainListViewRow(
             }
             lblProgress.text = prgText
             lblProgress.foreground = when {
-                ent.status == RecordStatus.PAUSED && AppContext.downloader.autoResume.isWaiting(ent.id) -> Blazma.warning
-                ent.status == RecordStatus.PAUSED || ent.status == RecordStatus.READY -> Blazma.muted
-                else -> Blazma.accentText
+                ent.status == RecordStatus.PAUSED && AppContext.downloader.autoResume.isWaiting(ent.id) -> Nakhla.warning
+                ent.status == RecordStatus.PAUSED || ent.status == RecordStatus.READY -> Nakhla.muted
+                else -> Nakhla.text
             }
         }
     }
@@ -397,31 +396,27 @@ class MainListViewRow(
     }
 
     /**
-     * A download as a Blazma card: a raised rounded panel with a hairline border, lighter under
-     * the mouse (the table's hover editor) and outlined in orange when ticked for a bulk action.
+     * A download as a flat row: the page colour with a 1 px divider below it, a little lighter
+     * under the mouse (the table's hover editor), and a yellow edge on its leading side when
+     * ticked for a bulk action.
      */
     private class CardPanel(layout: LayoutManager, private val hoverCard: Boolean) : JPanel(layout) {
         var checked = false
 
         override fun paintComponent(g: Graphics) {
-            g.color = background
+            g.color = if (hoverCard) Nakhla.panelHover else Nakhla.background
             g.fillRect(0, 0, width, height)
-            val g2 = g.create() as Graphics2D
-            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON)
-            val x = 16
-            val y = 5
-            val w = width - 32
-            val h = height - 10
-            // Blazma Boost's group boxes: the page color inside a soft border, raised under the mouse.
-            g2.color = if (hoverCard) Blazma.panel else Blazma.background
-            g2.fillRoundRect(x, y, w, h, 14, 14)
-            g2.color = if (checked) Blazma.accent else Blazma.borderStrong
-            g2.drawRoundRect(x, y, w - 1, h - 1, 14, 14)
-            g2.dispose()
+            g.color = Nakhla.border
+            g.fillRect(16, height - 1, width - 32, 1)
+            if (checked) {
+                g.color = Nakhla.accent
+                val ltr = componentOrientation.isLeftToRight
+                g.fillRect(if (ltr) 16 else width - 19, 6, 3, height - 12)
+            }
         }
     }
 
-    /** Rounded square behind the file-type glyph, tinted with the Blazma orange. */
+    /** Square (2 px radius) behind the file-type glyph. */
     private class Badge : JPanel(BorderLayout()) {
         init {
             isOpaque = false
@@ -430,8 +425,10 @@ class MainListViewRow(
         override fun paintComponent(g: Graphics) {
             val g2 = g.create() as Graphics2D
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON)
-            g2.color = Blazma.accentTint(46)
-            g2.fillRoundRect(0, 0, width, height, 12, 12)
+            g2.color = Nakhla.raised
+            g2.fillRoundRect(0, 0, width, height, Nakhla.BUTTON_ARC, Nakhla.BUTTON_ARC)
+            g2.color = Nakhla.border
+            g2.drawRoundRect(0, 0, width - 1, height - 1, Nakhla.BUTTON_ARC, Nakhla.BUTTON_ARC)
             g2.dispose()
         }
     }
@@ -487,7 +484,7 @@ class MainListViewRow(
     private fun getIcon(name: String): Icon {
         val cat = categoryFor(name) ?: return defaultIcon
         return iconCache.getOrPut("${cat.id}:${cat.icon}") {
-            createIcon(CategoryStyle.iconName(cat), 18, Blazma.accentText)
+            createIcon(CategoryStyle.iconName(cat), 18, Nakhla.muted)
         }
     }
 }

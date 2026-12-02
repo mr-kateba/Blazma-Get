@@ -207,10 +207,10 @@ class BrowserMonitorPanel : SettingsPanel() {
             val g2 = g.create() as Graphics2D
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON)
             g2.color = settingsSurface(hovered)
-            g2.fillRoundRect(0, 0, width - 1, height - 1, 14, 14)
+            g2.fillRoundRect(0, 0, width - 1, height - 1, xdm.app.ui.Nakhla.RADIUS, xdm.app.ui.Nakhla.RADIUS)
             if (hovered) {
                 g2.color = Color(accent.red, accent.green, accent.blue, 170)
-                g2.drawRoundRect(0, 0, width - 1, height - 1, 14, 14)
+                g2.drawRoundRect(0, 0, width - 1, height - 1, xdm.app.ui.Nakhla.RADIUS, xdm.app.ui.Nakhla.RADIUS)
             }
             g2.dispose()
             super.paintComponent(g)

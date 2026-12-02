@@ -6,7 +6,7 @@ import xdm.app.UiLocale
 import xdm.app.AppContext
 import xdm.app.DownloadCategory
 import xdm.app.I8N.text
-import xdm.app.ui.Blazma
+import xdm.app.ui.Nakhla
 import xdm.app.utils.logoIcon
 import xdm.app.utils.RemixIcon
 import xdm.app.utils.createIcon
@@ -39,7 +39,7 @@ class FilterListPanel(
             alignmentX = 0f
         }
 
-        val sidebarBackground = Blazma.background
+        val sidebarBackground = Nakhla.background
 
         val box = FilterBox().apply {
             add(brandHeader())
@@ -50,7 +50,7 @@ class FilterListPanel(
         }
 
         jsp = JScrollPane(box).apply {
-            border = MatteBorder(UiLocale.mirrored(0, 0, 0, 1), Blazma.border)
+            border = MatteBorder(UiLocale.mirrored(0, 0, 0, 1), Nakhla.border)
             // The rows never fill the sidebar's height, so the viewport has to carry the
             // same colour as the panel -- otherwise the strip below the last row shows the
             // scroll pane's own background instead.
@@ -75,7 +75,7 @@ class FilterListPanel(
     val selectedTitle: String
         get() = (catFilterList.selectedValue as? FilterItem)?.text ?: ""
 
-    /** Logo and app name at the top of the sidebar, as in Blazma Boost. */
+    /** Logo and app name at the top of the sidebar. */
     private fun brandHeader(): JComponent = JPanel().apply {
         layout = BoxLayout(this, BoxLayout.PAGE_AXIS)
         isOpaque = false
@@ -85,8 +85,8 @@ class FilterListPanel(
         add(Box.createRigidArea(Dimension(0, 8)))
         add(JLabel(APP_NAME).apply {
             alignmentX = CENTER_ALIGNMENT
-            foreground = Blazma.accentText
-            font = font.deriveFont(Font.BOLD, font.size2D + 4f)
+            foreground = Nakhla.text
+            font = Nakhla.headingFont(font, font.size2D + 4f)
         })
         maximumSize = Dimension(Int.MAX_VALUE, preferredSize.height)
     }
@@ -96,7 +96,7 @@ class FilterListPanel(
         catFilterModel.addElement(
             FilterItem.Category(
                 null, text("CAT_ALL_TYPES"),
-                makeIcon(CategoryStyle.lineVariant(CategoryStyle.ALL_ICON), Blazma.text),
+                makeIcon(CategoryStyle.lineVariant(CategoryStyle.ALL_ICON), Nakhla.muted),
                 makeIcon(CategoryStyle.lineVariant(CategoryStyle.ALL_ICON), selectedIconColor())
             )
         )
@@ -106,7 +106,7 @@ class FilterListPanel(
             catFilterModel.addElement(
                 FilterItem.Category(
                     cat, cat.displayName,
-                    makeIcon(glyph, Blazma.text),
+                    makeIcon(glyph, Nakhla.muted),
                     makeIcon(glyph, selectedIconColor())
                 )
             )
@@ -154,7 +154,7 @@ class FilterListPanel(
      * Color of a selected row's glyph: the accent, matching the accent bar the renderer draws
      * and the settings window's selected nav entry.
      */
-    private fun selectedIconColor(): Color = Blazma.onAccent
+    private fun selectedIconColor(): Color = Nakhla.text
 
     private fun makeIcon(icon: RemixIcon, color: Color): Icon {
         return createIcon(icon, 18, color)
