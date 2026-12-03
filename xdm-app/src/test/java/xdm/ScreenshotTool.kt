@@ -115,12 +115,11 @@ object ScreenshotTool {
         listOf(
             F("ubuntu-24.04.1-desktop-amd64.iso", 5_900 * mb, 62, RecordStatus.DOWNLOADING, 8.4f * mb, 0),
             F("محاضرة الرياضيات - الدرس الثالث.mp4", 742 * mb, 35, RecordStatus.DOWNLOADING, 2.1f * mb, 1, DownloadType.YtDlp),
-            F("Blender-4.2-windows-x64.msi", 380 * mb, 100, RecordStatus.FINISHED, 0f, 3),
+            F("Blender-4.2-windows-x64.msi", 380 * mb, 47, RecordStatus.PAUSED, 0f, 3),
             F("تقرير المبيعات 2026.pdf", 4 * mb, 100, RecordStatus.FINISHED, 0f, 30),
             F("LibreOffice_24.8_Win_x86-64.msi", 352 * mb, 18, RecordStatus.PAUSED, 0f, 90),
             F("ألبوم الصور العائلية.zip", 1 * gb + 210 * mb, 100, RecordStatus.FINISHED, 0f, 200),
             F("vlc-3.0.21-win64.exe", 44 * mb, 100, RecordStatus.FINISHED, 0f, 400),
-            F("android-studio-2024.2.1-windows.exe", 1 * gb + 120 * mb, 47, RecordStatus.PAUSED, 0f, 600),
         ).forEachIndexed { i, f ->
             val downloaded = f.size * f.pct / 100
             val eta = if (f.speed > 0) ((f.size - downloaded) / f.speed).toLong() else 0L
