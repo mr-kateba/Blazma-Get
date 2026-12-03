@@ -17,6 +17,17 @@
 
 <p align="center"><a href="#العربية">العربية</a> · <a href="#english">English</a></p>
 
+<p align="center">
+  <img src="docs/screenshots/main_ar.png" width="800" alt="Nakhla Get">
+</p>
+<p align="center">
+  <img src="docs/screenshots/add_ar.png" width="390" alt="تحميل جديد / New download">
+  <img src="docs/screenshots/settings_ar.png" width="390" alt="الإعدادات / Settings">
+</p>
+<p align="center">
+  <img src="docs/screenshots/main_light_ar.png" width="600" alt="الوضع الفاتح / Light theme">
+</p>
+
 ---
 
 <div dir="rtl">
